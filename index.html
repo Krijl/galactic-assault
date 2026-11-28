@@ -139,13 +139,142 @@ function resumeGame(){state="playing";$("pauseScreen").classList.add("hidden")}
 function bankRun(){if(runSettled)return;data.credits+=runCredits;data.totalCredits+=runCredits;runSettled=true;save()}
 function quitGame(){bankRun();state="menu";$("hud").style.display="none";$("mobile").style.display="none";$("bossbar").style.display="none";backMenu()}
 $("pauseBtn").onclick=pauseGame;
-function spawnEnemy(){let r=Math.random(),scale=difficulty==="easy"?.82:difficulty==="hard"?1.2:1,e={x:rand(30,W-30),y:-35,r:14,hp:1,max:1,speed:(rand(1.2,2.2)+wave*.12)*scale,shoot:rand(110,200),type:"fighter"};if(r>.96){e.type="sniper";e.r=16;e.hp=e.max=2;e.speed*=.75;e.shoot=rand(145,205)}else if(r>.86){e.type="drone";e.r=12;e.hp=e.max=1;e.speed*=1.5;e.shoot=rand(70,115)}else if(r>.70){e.type="heavy";e.r=23;e.hp=e.max=difficulty==="hard"?6:4;e.speed*=.65;e.shoot=rand(150,220)}enemies.push(e)}
+// Враги становятся крепче, быстрее и агрессивнее с каждой новой волной.
+function spawnEnemy() {
+  const roll = Math.random();
+  const difficultyScale =
+    difficulty === "easy" ? 0.82 :
+    difficulty === "hard" ? 1.2 :
+    1;
+  const waveHealthScale = 1 + Math.min(3, (wave - 1) * 0.1);
+  const waveSpeedScale = 1 + Math.min(0.9, (wave - 1) * 0.025);
+  const waveFireScale = 1 + Math.min(0.8, wave * 0.035);
+
+  const enemy = {
+    x: rand(30, W - 30),
+    y: -35,
+    r: 14,
+    hp: 1,
+    max: 1,
+    speed: (rand(1.2, 2.2) + wave * 0.12) * difficultyScale * waveSpeedScale,
+    shoot: rand(110, 200) / waveFireScale,
+    type: "fighter",
+    age: 0,
+    windup: rand(90, 170) / waveFireScale,
+    chargeFrames: 0,
+    vx: 0,
+    vy: 0,
+    healTimer: 90
+  };
+
+  if (roll > 0.70) {
+    enemy.type = "heavy";
+    enemy.r = 23;
+    enemy.hp = enemy.max = 4;
+    enemy.speed *= 0.65;
+    enemy.shoot = rand(150, 220) / waveFireScale;
+  }
+  if (roll > 0.86) {
+    enemy.type = "drone";
+    enemy.r = 12;
+    enemy.hp = enemy.max = 1;
+    enemy.speed *= 1.5;
+    enemy.shoot = rand(70, 115) / waveFireScale;
+  }
+  if (roll > 0.96) {
+    enemy.type = "sniper";
+    enemy.r = 16;
+    enemy.hp = enemy.max = 2;
+    enemy.speed *= 0.75;
+    enemy.shoot = rand(145, 205) / waveFireScale;
+  }
+
+  // Новые классы врагов появляются только после вводных волн.
+  if (wave >= 3 && roll > 0.83 && roll <= 0.86) {
+    enemy.type = "rammer";
+    enemy.r = 18;
+    enemy.hp = enemy.max = Math.ceil(3 * waveHealthScale);
+    enemy.speed *= 0.9;
+  }
+  if (wave >= 5 && roll > 0.87 && roll <= 0.91) {
+    enemy.type = "splitter";
+    enemy.r = 20;
+    enemy.hp = enemy.max = Math.ceil(2 * waveHealthScale);
+    enemy.speed *= 0.8;
+  }
+  if (wave >= 8 && roll > 0.91 && roll <= 0.96) {
+    enemy.type = "hunter";
+    enemy.r = 19;
+    enemy.hp = enemy.max = Math.ceil(3 * waveHealthScale);
+    enemy.speed *= 1.1;
+    enemy.shoot = rand(110, 165) / waveFireScale;
+  }
+  if (wave >= 12 && roll > 0.97) {
+    enemy.type = "medic";
+    enemy.r = 18;
+    enemy.hp = enemy.max = Math.ceil(2 * waveHealthScale);
+    enemy.speed *= 0.72;
+    enemy.shoot = Infinity;
+  }
+
+  enemy.hp = Math.max(1, Math.ceil(enemy.hp * waveHealthScale));
+  enemy.max = enemy.hp;
+  enemies.push(enemy);
+}
 function spawnBoss(){const n=bossesDefeated+1,scale=difficulty==="easy"?.82:difficulty==="hard"?1.3:1;boss={x:W/2,y:-100,r:55,max:(100+n*65)*scale,hp:(100+n*65)*scale,phase:1,attack:190,variant:n,name:["ПУСТОТНЫЙ РАЗРУШИТЕЛЬ","ТИТАН НЕБУЛЫ","ПОГЛОТИТЕЛЬ","КАРАЮЩАЯ ЗВЕЗДА","ЛЕВИАФАН"][Math.min(n-1,4)]};$("bossName").textContent=boss.name;$("bossbar").style.display="block"}
 function shoot(){playSound("shot");const st=shipStats(),w=st.weapon,damage=w.damage+st.damage-1,add=x=>shots.push({x,y:player.y-20,vy:w.name==="Ракеты"?-7:-10,damage,r:w.name==="Ракеты"?7:4,rocket:w.name==="Ракеты",blast:78});if(w.name==="Двойной лазер"){add(player.x-9);add(player.x+9)}else add(player.x);fireTimer=w.rate}
 function burst(x,y,color,n=12){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),v=rand(1,5);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(20,45),color,r:rand(1,4)})}}
 function addCredits(n){runCredits+=Math.floor(n*(data.tech.includes("tech4")?1.2:1))}
 function hitPlayer(amount){if(player.invuln>0)return;playSound("hit");const reduction=shipStats().shield;hp-=amount*Math.max(.45,1-reduction*.055);player.invuln=40;burst(player.x,player.y,"#ff5878",10);if(hp<=0)finish(false)}
-function awardKill(e){score+=e.type==="heavy"?30:e.type==="sniper"?25:e.type==="drone"?15:10;kills++;if(missionRun&&missionRun.kind==="kills")missionRun.progress++;data.totalKills++;addCredits(e.type==="heavy"?15:5);burst(e.x,e.y,e.type==="heavy"?"#ffad55":"#ff4e89",18);checkAchievements()}
+// Награда зависит от класса. Расщепитель выпускает два малых дрона.
+function awardKill(enemy) {
+  const rewards = {
+    fighter: 10,
+    heavy: 30,
+    drone: 15,
+    sniper: 25,
+    rammer: 22,
+    splitter: 25,
+    hunter: 28,
+    medic: 20
+  };
+
+  score += rewards[enemy.type] || 10;
+  kills++;
+
+  if (missionRun && missionRun.kind === "kills") {
+    missionRun.progress++;
+  }
+
+  data.totalKills++;
+  addCredits(enemy.type === "heavy" ? 15 : 5);
+  burst(enemy.x, enemy.y, enemy.type === "medic" ? "#64ffc6" : "#ff4e89", 18);
+
+  if (enemy.type === "splitter" && !enemy.splitDone) {
+    enemy.splitDone = true;
+
+    for (let childIndex = 0; childIndex < 2; childIndex++) {
+      enemies.push({
+        x: clamp(enemy.x + (childIndex === 0 ? -16 : 16), 20, W - 20),
+        y: enemy.y,
+        r: 9,
+        hp: 1,
+        max: 1,
+        speed: enemy.speed * 1.35,
+        shoot: rand(80, 135),
+        type: "drone",
+        age: 0,
+        windup: 90,
+        chargeFrames: 0,
+        vx: 0,
+        vy: 0,
+        healTimer: 90
+      });
+    }
+  }
+
+  checkAchievements();
+}
 function unlock(id,msg){if(!data.achievements.includes(id)){data.achievements.push(id);notify("🏆 "+msg);save()}}
 function checkAchievements(){if(data.totalKills>=1)unlock("first","Первый контакт");if(data.totalKills>=10)unlock("ten","Ас пилотирования");if(data.totalKills>=100)unlock("hundred","Ветеран");if(data.totalCredits+runCredits>=1000)unlock("rich","Космический магнат");if(wave>=10)unlock("survive","Выживший")}
 function finish(win){if(state==="ended")return;state="ended";$("bossbar").style.display="none";$("hud").style.display="none";$("mobile").style.display="none";if(score>data.best)data.best=score;if(missionRun&&missionRun.progress>=missionRun.goal){addCredits(missionRun.reward);data.missions++;notify("ЗАДАНИЕ ВЫПОЛНЕНО! +"+missionRun.reward+" КРЕДИТОВ")}data.records=data.records||[];data.records.push({score,modeName:({survival:"Выживание",endless:"Бесконечность",campaign:"Кампания",boss:"Босс-раш",time:"На время"})[currentMode],difficulty,at:Date.now()});data.records.sort((a,b)=>b.score-a.score);data.records=data.records.slice(0,10);$("missionHud").classList.add("hidden");bankRun();if(win&&currentMode==="campaign"){data.missions++;unlock("campaign","Герой кампании")}save();$("endTitle").textContent=win?"МИССИЯ ЗАВЕРШЕНА":"КОРАБЛЬ ПОТЕРЯН";$("endMessage").textContent=win?"Сектор очищен. Отличная работа, пилот!":"Твой корабль выведен из строя. Галактика ждёт возвращения."; $("endScore").textContent=score;$("earned").textContent=runCredits;$("endScreen").classList.remove("hidden")}
@@ -154,7 +283,7 @@ function update(){
  for(const s of stars){s.y+=s.speed;if(s.y>H){s.y=0;s.x=rand(0,W)}}
  const st=shipStats();if(abilityCooldown>0)abilityCooldown--;let mx=(input.right?1:0)-(input.left?1:0),my=(input.down?1:0)-(input.up?1:0);
  if(pointer.active){player.x+=(pointer.x-player.x)*.16;player.y+=(pointer.y-player.y)*.16}else{player.x+=mx*st.speed;player.y+=my*st.speed}if(eventType==="АНОМАЛИЯ"){player.x+=(W*.5-player.x)*.008;player.y+=(H*.45-player.y)*.008}
- player.x=clamp(player.x,18,W-18);player.y=clamp(player.y,30,H-30);if(player.invuln>0)player.invuln--;if(fireTimer>0)fireTimer--;if((input.fire||pointer.fire)&&fireTimer<=0)shoot();
+ player.x=clamp(player.x,18,W-18);player.y=clamp(player.y,30,H-30);player.vx=player.x-(player.lastX??player.x);player.vy=player.y-(player.lastY??player.y);player.lastX=player.x;player.lastY=player.y;if(player.invuln>0)player.invuln--;if(fireTimer>0)fireTimer--;if((input.fire||pointer.fire)&&fireTimer<=0)shoot();
  if(currentMode==="time"){remaining-=1/60;if(remaining<=0){finish(true);return}}
  if(currentMode==="campaign")wave=campaignStage+1;else wave=Math.floor(kills/12)+1;if(wave>lastMissionWave){if(missionRun&&missionRun.kind==="waves")missionRun.progress+=wave-lastMissionWave;lastMissionWave=wave}if(currentMode==="survival"&&wave>10){finish(true);return}
  spawnTimer--;if(spawnTimer<=0&&currentMode!=="boss"&&!boss){spawnEnemy();spawnTimer=Math.max(12,(80-wave*4-(currentMode==="endless"?Math.min(25,wave):0))*(difficulty==="easy"?1.2:difficulty==="hard"?.78:1))}
@@ -165,7 +294,139 @@ function update(){
  // Снаряды игрока могут уничтожать астероиды и метеориты.
  for(const b of shots){b.y+=b.vy;if(b.rocket&&b.y<0){b.dead=true;b.explode=true}for(const o of objects){if(!b.dead&&Math.hypot(b.x-o.x,b.y-o.y)<b.r+o.r){b.dead=true;o.hp--;burst(b.x,b.y,"#b8c7d8",5);if(o.hp<=0){o.dead=true;score+=15;addCredits(3);burst(o.x,o.y,"#d6c5a4",14)}}}}
  objects=objects.filter(o=>!o.dead&&o.y<H+40&&o.x>-60&&o.x<W+60);
- for(const e of enemies){e.y+=e.speed;e.x+=Math.sin((frame+e.y)*.012)*(e.type==="drone"?2:e.type==="sniper"?.35:.6);e.shoot--;if(e.shoot<=0){if(e.type==="sniper"){const dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;enemyShots.push({x:e.x,y:e.y+10,vx:dx/d*4.2,vy:dy/d*4.2})}else if(e.type==="heavy"){for(let k=-1;k<=1;k++)enemyShots.push({x:e.x,y:e.y+10,vx:k*.8+(player.x-e.x)*.001,vy:3.2+wave*.06})}else if(e.type==="drone"){for(let k=-1;k<=1;k++)enemyShots.push({x:e.x,y:e.y+10,vx:k*.9,vy:3.2+wave*.05})}else enemyShots.push({x:e.x,y:e.y+10,vx:(player.x-e.x)*.002,vy:3+wave*.08});e.shoot=e.type==="drone"?rand(85,125):e.type==="sniper"?rand(160,220):rand(135,220)}if(Math.hypot(player.x-e.x,player.y-e.y)<player.r+e.r){hitPlayer(18);e.dead=true;burst(e.x,e.y,"#ff9e45",14)}}
+  // Враги используют разные правила движения, атаки и поддержки.
+  for (const enemy of enemies) {
+    enemy.age++;
+    enemy.y += enemy.speed;
+
+    if (enemy.type === "hunter") {
+      // Охотник перехватывает направление движения игрока.
+      const predictedX = player.x + (player.vx || 0) * 10;
+      const steering = clamp((predictedX - enemy.x) * 0.018, -1.7, 1.7);
+      enemy.x += steering;
+      enemy.y += Math.min(1.4, wave * 0.035);
+    } else if (enemy.type === "sniper") {
+      // Снайпер ищет линию огня и зависает над игроком.
+      enemy.x += Math.sin((frame + enemy.age * 2) * 0.008) * 0.8;
+      if (enemy.y > H * 0.22) {
+        enemy.y -= 0.35;
+      }
+    } else {
+      const sway = enemy.type === "drone" ? 2 : enemy.type === "heavy" ? 0.25 : 0.6;
+      enemy.x += Math.sin((frame + enemy.y) * 0.012) * sway;
+    }
+
+    // Таранщик заранее телеграфирует рывок, затем летит прямо в цель.
+    if (enemy.type === "rammer") {
+      if (enemy.chargeFrames > 0) {
+        enemy.x += enemy.vx;
+        enemy.y += enemy.vy;
+        enemy.chargeFrames--;
+      } else {
+        enemy.windup--;
+        if (enemy.windup <= 0) {
+          const dx = player.x - enemy.x;
+          const dy = player.y - enemy.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const chargeSpeed = 5 + Math.min(5, wave * 0.18);
+
+          enemy.vx = dx / distance * chargeSpeed;
+          enemy.vy = dy / distance * chargeSpeed;
+          enemy.chargeFrames = 34;
+          enemy.windup = Math.max(75, 190 - wave * 3);
+          burst(enemy.x, enemy.y, "#ffbd59", 5);
+        }
+      }
+    }
+
+    // Медик восстанавливает корпус ближайшего союзника.
+    if (enemy.type === "medic") {
+      enemy.healTimer--;
+      if (enemy.healTimer <= 0) {
+        const ally = enemies.find(other =>
+          other !== enemy &&
+          !other.dead &&
+          other.hp < other.max &&
+          Math.hypot(other.x - enemy.x, other.y - enemy.y) < 150
+        );
+
+        if (ally) {
+          ally.hp = Math.min(ally.max, ally.hp + 1);
+          burst(ally.x, ally.y, "#64ffc6", 3);
+        }
+
+        enemy.healTimer = Math.max(35, 100 - wave * 2);
+      }
+    }
+
+    enemy.shoot--;
+
+    if (enemy.shoot <= 0 && enemy.type !== "rammer" && enemy.type !== "medic") {
+      if (enemy.type === "sniper" || enemy.type === "hunter") {
+        const lead = enemy.type === "sniper" ? 16 : 8;
+        const predictedX = player.x + (player.vx || 0) * lead;
+        const predictedY = player.y + (player.vy || 0) * lead;
+        const dx = predictedX - enemy.x;
+        const dy = predictedY - enemy.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const shotSpeed = enemy.type === "sniper" ? 4.6 : 3.8;
+
+        enemyShots.push({
+          x: enemy.x,
+          y: enemy.y + 10,
+          vx: dx / distance * shotSpeed,
+          vy: dy / distance * shotSpeed
+        });
+      } else if (enemy.type === "heavy") {
+        // Тяжёлый корабль закрывает веером большую часть экрана.
+        for (let spread = -1; spread <= 1; spread++) {
+          enemyShots.push({
+            x: enemy.x,
+            y: enemy.y + 10,
+            vx: spread * 0.8 + (player.x - enemy.x) * 0.001,
+            vy: 3.2 + wave * 0.06
+          });
+        }
+      } else if (enemy.type === "drone") {
+        // Дрон выпускает быструю короткую очередь.
+        for (let spread = -1; spread <= 1; spread++) {
+          enemyShots.push({
+            x: enemy.x,
+            y: enemy.y + 10,
+            vx: spread * 0.9,
+            vy: 3.2 + wave * 0.05
+          });
+        }
+      } else {
+        // Обычные враги теперь целятся туда, куда корабль игрока движется.
+        const dx = player.x + (player.vx || 0) * 7 - enemy.x;
+        const dy = player.y + (player.vy || 0) * 7 - enemy.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        const shotSpeed = 2.5 + Math.min(2.2, wave * 0.08);
+
+        enemyShots.push({
+          x: enemy.x,
+          y: enemy.y + 10,
+          vx: dx / distance * shotSpeed,
+          vy: dy / distance * shotSpeed
+        });
+      }
+
+      const baseReload =
+        enemy.type === "drone" ? 105 :
+        enemy.type === "sniper" ? 190 :
+        enemy.type === "hunter" ? 125 :
+        170;
+
+      enemy.shoot = Math.max(38, baseReload / (1 + wave * 0.025));
+    }
+
+    if (Math.hypot(player.x - enemy.x, player.y - enemy.y) < player.r + enemy.r) {
+      hitPlayer(enemy.type === "rammer" ? 25 : 18);
+      enemy.dead = true;
+      burst(enemy.x, enemy.y, "#ff9e45", 14);
+    }
+  }
  if(boss){boss.y+=(boss.y<115?2:0);boss.x=W/2+Math.sin(frame*.012)*W*.27;boss.phase=boss.hp<boss.max*.35?3:boss.hp<boss.max*.7?2:1;boss.attack--;if(boss.attack<=0){const count=boss.phase===3?9:boss.phase===2?6:3;if(boss.variant%3===0){const dx=player.x-boss.x,dy=player.y-boss.y,d=Math.hypot(dx,dy)||1;for(let k=-1;k<=1;k++)enemyShots.push({x:boss.x,y:boss.y+30,vx:dx/d*3.5+k*.55,vy:dy/d*3.5+1.2})}else if(boss.variant%3===1){for(let i=0;i<count;i++){let a=Math.PI*.2+Math.PI*.6*(i/Math.max(1,count-1));enemyShots.push({x:boss.x,y:boss.y+30,vx:Math.cos(a)*2.6,vy:Math.sin(a)*2.6+1.2})}}else{for(let i=0;i<8;i++){let a=i*Math.PI/4+frame*.015;enemyShots.push({x:boss.x,y:boss.y+30,vx:Math.cos(a)*2.4,vy:Math.sin(a)*2.4})}}boss.attack=boss.phase===3?145:boss.phase===2?180:215}if(Math.hypot(player.x-boss.x,player.y-boss.y)<player.r+boss.r)hitPlayer(25);$("bossHealth").style.width=(100*boss.hp/boss.max)+"%"}
  // Проверка попаданий по врагам, боссу и объектам окружения.
  for(const b of shots){if(b.dead)continue;for(const e of enemies){if(!b.dead&&!e.dead&&Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){b.dead=true;if(b.rocket)b.explode=true;else e.hp-=b.damage;burst(b.x,b.y,"#8dfaff",4);if(e.hp<=0)e.dead=true}}if(boss&&!b.dead&&Math.hypot(b.x-boss.x,b.y-boss.y)<boss.r+b.r){b.dead=true;if(b.rocket)b.explode=true;else boss.hp-=b.damage;burst(b.x,b.y,"#8dfaff",3);if(boss.hp<=0){burst(boss.x,boss.y,"#ffb347",65);boss=null;unlock("boss","Гроза гигантов");$("bossbar").style.display="none";bossesDefeated++;progressBossMission();bossRespawnTimer=135;score+=250;addCredits(120);notify("БОСС ПОБЕЖДЁН! +120 КРЕДИТОВ");if(currentMode==="boss"&&bossesDefeated>=5){finish(true);return}if(currentMode==="campaign"&&campaignStage>=5){finish(true);return}if(currentMode==="campaign")notify("ЭТАП ПРОЙДЕН! ГОТОВЬСЯ К СЛЕДУЮЩЕМУ")}}}
@@ -175,6 +436,261 @@ function update(){
  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.life--}particles=particles.filter(p=>p.life>0);updateHUD()
 }
 function drawShip(x,y,color,size=1,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(size,size);ctx.shadowBlur=18;ctx.shadowColor=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(16,15);ctx.lineTo(0,8);ctx.lineTo(-16,15);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(0,-5,4,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ff9b49";ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(0,25+Math.random()*7);ctx.lineTo(5,13);ctx.fill();ctx.restore()}
+// Отдельные корпуса кораблей игрока. Старый универсальный drawShip
+// оставлен выше для совместимости с прежними эффектами и объектами.
+function fillShipPolygon(points) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+
+  for (let index = 1; index < points.length; index++) {
+    ctx.lineTo(points[index][0], points[index][1]);
+  }
+
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+}
+
+function drawPlayerShip(x, y) {
+  const ship = data.selectedShip;
+  const hull = ["#38dfff", "#b887ff", "#8ce8ff", "#ff916e", "#ffe38a"][ship] || "#38dfff";
+  const trim = ["#d9fbff", "#f0dcff", "#efffff", "#ffe1c7", "#ffffff"][ship] || "#ffffff";
+
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.shadowBlur = 22;
+  ctx.shadowColor = hull;
+  ctx.fillStyle = hull;
+  ctx.strokeStyle = trim;
+  ctx.lineWidth = 2;
+
+  if (ship === 0) {
+    // Перехватчик: узкий нос и короткие манёвренные крылья.
+    fillShipPolygon([
+      [0, -25], [7, -6], [22, 12], [8, 9],
+      [0, 20], [-8, 9], [-22, 12], [-7, -6]
+    ]);
+  } else if (ship === 1) {
+    // Фантом: раздвоенный корпус и длинные загнутые крылья.
+    fillShipPolygon([
+      [0, -24], [5, -4], [25, 14], [18, 16],
+      [4, 8], [0, 17], [-4, 8], [-18, 16], [-25, 14], [-5, -4]
+    ]);
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    ctx.ellipse(-15, 8, 7, 13, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(15, 8, 7, 13, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  } else if (ship === 2) {
+    // Титан: широкая бронированная капсула с боковыми плитами.
+    fillShipPolygon([
+      [-9, -22], [9, -22], [16, -12], [25, -2],
+      [25, 13], [12, 18], [0, 14], [-12, 18],
+      [-25, 13], [-25, -2], [-16, -12]
+    ]);
+    ctx.fillRect(-15, -2, 30, 12);
+  } else if (ship === 3) {
+    // Разрушитель: длинное копьё и два вынесенных орудия.
+    fillShipPolygon([
+      [0, -29], [6, -8], [5, 13], [0, 19],
+      [-5, 13], [-6, -8]
+    ]);
+    ctx.fillRect(-22, 2, 10, 15);
+    ctx.fillRect(12, 2, 10, 15);
+    ctx.strokeRect(-22, 2, 10, 15);
+    ctx.strokeRect(12, 2, 10, 15);
+  } else {
+    // Нова: четырёхлучевой энергетический силуэт.
+    fillShipPolygon([
+      [0, -29], [7, -8], [23, -14], [14, 1],
+      [25, 14], [7, 9], [0, 25], [-7, 9],
+      [-25, 14], [-14, 1], [-23, -14], [-7, -8]
+    ]);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 0.9;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.ellipse(0, -7, ship === 2 ? 6 : 4, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = 0.95;
+  ctx.fillStyle = ship === 4 ? "#fff3a8" : "#ff9b49";
+  ctx.beginPath();
+  ctx.moveTo(-5, 15);
+  ctx.lineTo(0, 26 + Math.random() * 8);
+  ctx.lineTo(5, 15);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+}
+
+// Враги получили отдельную геометрию, цвета и пропорции.
+// Их силуэты не повторяют ни один корабль игрока.
+function drawEnemy(enemy) {
+  ctx.save();
+  ctx.translate(enemy.x, enemy.y);
+  ctx.lineWidth = 2;
+
+  if (enemy.type === "fighter") {
+    // Истребитель-жук с клешнями и четырьмя лапами.
+    ctx.shadowColor = "#ff704f";
+    ctx.fillStyle = "#8b274c";
+    ctx.strokeStyle = "#ff9c73";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(side * 7, 4);
+      ctx.lineTo(side * 18, 10);
+      ctx.lineTo(side * 22, 18);
+      ctx.moveTo(side * 7, -4);
+      ctx.lineTo(side * 16, -11);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#ffe4a6";
+    ctx.fillRect(-5, -5, 3, 3);
+    ctx.fillRect(2, -5, 3, 3);
+  } else if (enemy.type === "heavy") {
+    // Тяжёлый враг — восьмигранная капсула с бронепластинами.
+    ctx.shadowColor = "#ff7048";
+    ctx.fillStyle = "#713044";
+    ctx.strokeStyle = "#ff9e45";
+    ctx.beginPath();
+
+    for (let vertex = 0; vertex < 8; vertex++) {
+      const angle = vertex * Math.PI / 4;
+      const radius = vertex % 2 === 0 ? 25 : 20;
+      const px = Math.cos(angle) * radius;
+      const py = Math.sin(angle) * radius;
+
+      if (vertex === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#ffb85e";
+    ctx.fillRect(-13, -4, 26, 8);
+  } else if (enemy.type === "drone") {
+    // Дрон — ромбическое ядро с двумя боковыми кольцами.
+    ctx.shadowColor = "#c792ff";
+    ctx.fillStyle = "#623b91";
+    ctx.strokeStyle = "#d4a7ff";
+    ctx.beginPath();
+    ctx.moveTo(0, -13);
+    ctx.lineTo(13, 0);
+    ctx.lineTo(0, 13);
+    ctx.lineTo(-13, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-17, 0, 5, 0, Math.PI * 2);
+    ctx.arc(17, 0, 5, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (enemy.type === "sniper") {
+    // Снайпер — длинное тело с отдельной оптикой и стволом.
+    ctx.shadowColor = "#62e9ff";
+    ctx.fillStyle = "#165568";
+    ctx.strokeStyle = "#81f4ff";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 8, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillRect(-3, 15, 6, 18);
+    ctx.beginPath();
+    ctx.arc(0, -7, 13, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#d7ffff";
+    ctx.fillRect(-2, -9, 4, 4);
+  } else if (enemy.type === "rammer") {
+    // Таранщик — тяжёлый трёхзубый наконечник.
+    ctx.shadowColor = "#ff4f35";
+    ctx.fillStyle = "#9b321f";
+    ctx.strokeStyle = "#ffb15f";
+    fillShipPolygon([
+      [0, 28], [-8, 8], [-22, -5], [-17, -18],
+      [-5, -11], [0, -22], [5, -11], [17, -18],
+      [22, -5], [8, 8]
+    ]);
+  } else if (enemy.type === "splitter") {
+    // Расщепитель — оболочка из шести отдельных осколков.
+    ctx.shadowColor = "#ff61b5";
+    ctx.fillStyle = "#7b285e";
+    ctx.strokeStyle = "#ff9ad6";
+
+    for (let shard = 0; shard < 6; shard++) {
+      const angle = shard * Math.PI / 3;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(angle) * 10, Math.sin(angle) * 10);
+      ctx.lineTo(Math.cos(angle + 0.45) * 24, Math.sin(angle + 0.45) * 24);
+      ctx.lineTo(Math.cos(angle + 0.9) * 10, Math.sin(angle + 0.9) * 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#fff0fb";
+    ctx.beginPath();
+    ctx.arc(0, 0, 7, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (enemy.type === "hunter") {
+    // Охотник — асимметричная изогнутая клешня.
+    ctx.shadowColor = "#ff4588";
+    ctx.fillStyle = "#69213f";
+    ctx.strokeStyle = "#ff79a7";
+    ctx.beginPath();
+    ctx.arc(0, 0, 18, 0.25, Math.PI * 1.75);
+    ctx.lineTo(15, 25);
+    ctx.lineTo(4, 9);
+    ctx.lineTo(-5, 24);
+    ctx.lineTo(-12, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#fff0a6";
+    ctx.beginPath();
+    ctx.arc(0, -3, 4, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (enemy.type === "medic") {
+    // Медик — шестигранный аппарат с заметным знаком поддержки.
+    ctx.shadowColor = "#55ffc3";
+    ctx.fillStyle = "#145f57";
+    ctx.strokeStyle = "#73ffd2";
+    ctx.beginPath();
+
+    for (let vertex = 0; vertex < 6; vertex++) {
+      const angle = vertex * Math.PI / 3;
+      const px = Math.cos(angle) * 19;
+      const py = Math.sin(angle) * 19;
+
+      if (vertex === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#d9fff3";
+    ctx.fillRect(-3, -10, 6, 20);
+    ctx.fillRect(-10, -3, 20, 6);
+  }
+
+  ctx.restore();
+}
+
 function draw(){
  ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#070b22");bg.addColorStop(.48,"#101334");bg.addColorStop(1,"#030712");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const s of stars){const twinkle=.55+.45*Math.sin(frame*.025+s.phase);ctx.fillStyle=`rgba(${s.z>.7?"186,145,255":"160,210,255"},${(.25+s.z*.65)*twinkle})`;ctx.fillRect(s.x,s.y,s.size,s.size);if(s.z>.82){ctx.globalAlpha=.18*twinkle;ctx.fillRect(s.x-2,s.y,s.size+4,1);ctx.globalAlpha=1}}
@@ -182,10 +698,24 @@ function draw(){
  for(const o of objects){ctx.fillStyle=o.kind==="meteor"?"#ffb16b":"#9b8d85";ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.strokeStyle="#d6c0a3";ctx.stroke();if(o.hp<o.max){ctx.fillStyle="#fff";ctx.font="10px Arial";ctx.fillText(o.hp,o.x-3,o.y+3)}}
  for(const b of shots){ctx.shadowBlur=14;ctx.shadowColor="#00eaff";ctx.fillStyle="#a9faff";ctx.fillRect(b.x-2,b.y-9,4,14)}ctx.shadowBlur=0;
  // Вражеские корабли развёрнуты носом вниз, по направлению полёта.
- for(const e of enemies){drawShip(e.x,e.y,e.type==="heavy"?"#ff9e45":e.type==="drone"?"#b17aff":e.type==="sniper"?"#52e7ff":"#ff477d",e.type==="heavy"?1.15:.75,Math.PI);if(e.max>1){ctx.fillStyle="#30182b";ctx.fillRect(e.x-17,e.y-29,34,4);ctx.fillStyle="#ff9b48";ctx.fillRect(e.x-17,e.y-29,34*e.hp/e.max,4)}}
+ for (const enemy of enemies) {
+   drawEnemy(enemy);
+
+   if (enemy.max > 1) {
+     ctx.fillStyle = "#30182b";
+     ctx.fillRect(enemy.x - 18, enemy.y - enemy.r - 8, 36, 4);
+     ctx.fillStyle = enemy.type === "medic" ? "#64ffc6" : "#ff9b48";
+     ctx.fillRect(
+       enemy.x - 18,
+       enemy.y - enemy.r - 8,
+       36 * enemy.hp / enemy.max,
+       4
+     );
+   }
+ }
  for(const b of enemyShots){ctx.fillStyle="#ff5079";ctx.shadowBlur=12;ctx.shadowColor="#ff1744";ctx.beginPath();ctx.arc(b.x,b.y,5,0,7);ctx.fill()}ctx.shadowBlur=0;
  if(boss){ctx.save();ctx.translate(boss.x,boss.y);ctx.shadowBlur=25;ctx.shadowColor="#c04aff";ctx.fillStyle="#7735a5";ctx.beginPath();for(let i=0;i<12;i++){let a=i*Math.PI/6,r=i%2?boss.r*.75:boss.r;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.fillStyle="#ff6caa";ctx.fillRect(-boss.r*.45,-7,boss.r*.9,14);ctx.restore()}
- if(player&&state!=="menu"&&state!=="ended"&&(player.invuln===0||frame%8<4))drawShip(player.x,player.y,"#38dfff");
+ if(player&&state!=="menu"&&state!=="ended"&&(player.invuln===0||frame%8<4))drawPlayerShip(player.x,player.y);
  for(const p of particles){ctx.globalAlpha=clamp(p.life/40,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}ctx.globalAlpha=1;
  if(state==="playing"&&currentMode==="time"){ctx.fillStyle="#fff";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("ВРЕМЯ: "+Math.ceil(remaining),W/2,30)}
  if(eventType==="ТУМАННОСТЬ"&&state==="playing"){const fog=ctx.createRadialGradient(W*.5,H*.45,20,W*.5,H*.45,Math.max(W,H)*.7);fog.addColorStop(0,"#7b54b844");fog.addColorStop(1,"#251c5533");ctx.fillStyle=fog;ctx.fillRect(0,0,W,H)}
