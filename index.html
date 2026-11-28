@@ -3,548 +3,703 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Galactic Assault</title>
 <style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    overflow: hidden;
-    background: #050713;
-    color: white;
-    font-family: Arial, sans-serif;
-    user-select: none;
+:root {
+ --bg:#050816;--panel:#101b32;--cyan:#38dfff;--blue:#167cff;
+ --purple:#a66bff;--red:#ff527c;--gold:#ffd166;--muted:#91a9c8;
 }
-canvas {
-    display: block;
-    width: 100vw;
-    height: 100vh;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+button{cursor:pointer;font-family:inherit}
+#game{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.screen{
+ position:fixed;inset:0;z-index:3;overflow:auto;
+ background:radial-gradient(ellipse at 50% 20%,#142d50dd,#050816f5 75%);
+ display:flex;align-items:center;justify-content:center;padding:20px;
 }
-#hud {
-    position: fixed;
-    top: 18px;
-    left: 20px;
-    right: 20px;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-    font-weight: bold;
-    text-shadow: 0 0 12px #00cfff;
+.hidden{display:none!important}
+.panel{width:min(900px,100%);max-height:92vh;overflow:auto;
+ background:linear-gradient(145deg,#142541f5,#091326f5);
+ border:1px solid #2877a9;border-radius:18px;padding:25px;
+ box-shadow:0 0 55px #007dff24}
+h1{font-size:clamp(32px,7vw,58px);margin:0;color:var(--cyan);
+ text-shadow:0 0 25px #00bfff66;letter-spacing:3px}
+h2{color:var(--cyan);margin-top:0}
+h3{margin:8px 0;color:white}
+p{color:#b4c8e4;line-height:1.5}
+.sub{color:var(--muted);font-size:13px}
+button{
+ color:white;background:#142b4a;border:1px solid #2876a5;
+ padding:11px 15px;border-radius:9px;transition:.15s
 }
-.stat { font-size: 16px; }
-#pauseBtn {
-    pointer-events: auto;
-    border: 1px solid #24cfff;
-    background: #10233b;
-    color: white;
-    padding: 9px 15px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-.overlay {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #030615d9;
-    backdrop-filter: blur(8px);
-    z-index: 5;
-}
-.panel {
-    width: min(440px, 90%);
-    padding: 35px 25px;
-    text-align: center;
-    background: linear-gradient(145deg,#101d37,#090d20);
-    border: 1px solid #1ca9e8;
-    border-radius: 18px;
-    box-shadow: 0 0 45px #007bff30;
-}
-h1 {
-    margin: 0 0 10px;
-    font-size: clamp(30px,7vw,48px);
-    color: #54dfff;
-    text-shadow: 0 0 22px #008cff;
-}
-p { color: #b7c9e8; line-height: 1.6; }
-button.main {
-    margin-top: 15px;
-    padding: 14px 30px;
-    border: 0;
-    border-radius: 9px;
-    background: linear-gradient(90deg,#087dff,#00d4ff);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 20px #008cff66;
-}
-button.main:hover { filter: brightness(1.2); }
-.hidden { display: none !important; }
-#mobileHint {
-    position: fixed;
-    bottom: 15px;
-    width: 100%;
-    text-align: center;
-    color: #8da9c7;
-    font-size: 12px;
-    pointer-events: none;
+button:hover{background:#1d4772;transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(90deg,#087cff,#00cfff);border:0;font-weight:bold}
+.danger{border-color:#a83d61;background:#482037}
+.gold{border-color:#a47b32;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}
+.card{background:#0b1930;border:1px solid #294666;border-radius:12px;padding:15px}
+.card p{font-size:13px;margin:8px 0}
+.card button{width:100%;margin-top:9px}
+.card.selected{border-color:var(--cyan);box-shadow:0 0 15px #00cfff33}
+.logo{text-align:center;margin-bottom:18px}
+.logo p{letter-spacing:4px;color:#9ab7d9;font-size:12px}
+.menu-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.menu-buttons button{padding:15px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.currency{color:var(--gold);font-weight:bold}
+#hud{position:fixed;z-index:2;top:12px;left:14px;right:14px;display:none;
+ justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 0 10px #00cfff}
+.hudbox{background:#061327b8;border:1px solid #2b6287;padding:9px 12px;border-radius:9px;font-weight:bold}
+#hud button{pointer-events:auto}
+#bossbar{position:fixed;z-index:2;top:80px;left:20%;width:60%;display:none;text-align:center}
+.bar{height:12px;background:#341629;border:1px solid #9e4b69;border-radius:10px;overflow:hidden}
+.bar>div{height:100%;width:100%;background:linear-gradient(90deg,#ff315e,#ff9b65)}
+#bossName{font-size:12px;letter-spacing:2px;margin-bottom:5px}
+#toast{position:fixed;z-index:8;bottom:28px;left:50%;transform:translateX(-50%);
+ background:#102b49;border:1px solid var(--cyan);border-radius:10px;padding:12px 18px;
+ opacity:0;transition:.25s;pointer-events:none;text-align:center}
+#toast.show{opacity:1}
+#mobile{position:fixed;z-index:2;bottom:15px;left:15px;right:15px;display:none;justify-content:space-between;pointer-events:none}
+#mobile button{pointer-events:auto;background:#123b5bbb;font-size:20px;width:65px;height:60px}
+#mobile button.active{background:#087cff}
+#footer{text-align:center;color:#7088a7;font-size:11px;margin-top:15px}
+@media(max-width:550px){
+ .panel{padding:17px}.menu-buttons{grid-template-columns:1fr 1fr}
+ #hud{font-size:12px}.hudbox{padding:7px}
 }
 </style>
 </head>
 <body>
-
 <canvas id="game"></canvas>
 
-<div id="hud" class="hidden">
-    <div>
-        <div class="stat">SCORE: <span id="score">0</span></div>
-        <div class="stat">BEST: <span id="best">0</span></div>
-    </div>
-    <div style="text-align:center">
-        <div class="stat">WAVE <span id="wave">1</span></div>
-        <div class="stat">❤ <span id="hp">100</span>%</div>
-    </div>
-    <button id="pauseBtn">Ⅱ ПАУЗА</button>
+<div id="hud">
+ <div class="hudbox">
+  SCORE: <span id="score">0</span><br>
+  <span style="color:var(--gold)">CREDITS: <span id="runCredits">0</span></span>
+ </div>
+ <div class="hudbox" style="text-align:center">
+  WAVE <span id="wave">1</span><br>
+  HP <span id="hp">100</span>%
+ </div>
+ <div><button id="pauseBtn">Ⅱ</button></div>
 </div>
 
-<div id="menu" class="overlay">
-    <div class="panel">
-        <h1>GALACTIC<br>ASSAULT</h1>
-        <p>Галактика нуждается в защитнике.<br>
-        Уничтожай вражеские корабли и переживай волны атак!</p>
-        <p>
-            <b>WASD / стрелки</b> — движение<br>
-            <b>Пробел / мышь</b> — стрельба<br>
-            <b>На телефоне</b> — двигай пальцем и стреляй автоматически
-        </p>
-        <button class="main" id="startBtn">НАЧАТЬ ИГРУ</button>
-    </div>
+<div id="bossbar">
+ <div id="bossName">ENEMY FLAGSHIP</div>
+ <div class="bar"><div id="bossHealth"></div></div>
 </div>
 
-<div id="gameOver" class="overlay hidden">
-    <div class="panel">
-        <h1>GAME OVER</h1>
-        <p>Твой результат: <b id="finalScore">0</b></p>
-        <p>Рекорд: <b id="finalBest">0</b></p>
-        <button class="main" id="restartBtn">ИГРАТЬ СНОВА</button>
-    </div>
+<div id="mobile">
+ <button id="leftBtn">◀</button>
+ <button id="fireBtn">✦</button>
+ <button id="rightBtn">▶</button>
+</div>
+<div id="toast"></div>
+
+<!-- MAIN MENU -->
+<div class="screen" id="mainMenu">
+ <div class="panel">
+  <div class="logo">
+   <h1>GALACTIC<br>ASSAULT</h1>
+   <p>THE GALAXY IS YOUR BATTLEFIELD</p>
+  </div>
+  <div class="topline">
+   <span class="currency">◈ <span id="menuCredits">0</span> CREDITS</span>
+   <span class="sub">PILOT LEVEL <span id="pilotLevel">1</span></span>
+  </div>
+  <div class="menu-buttons">
+   <button class="primary" onclick="showModes()">🚀 PLAY</button>
+   <button onclick="openPanel('hangar')">🛸 HANGAR</button>
+   <button onclick="openPanel('shop')">🛠️ UPGRADES</button>
+   <button onclick="openPanel('tech')">⚛️ TECHNOLOGY</button>
+   <button onclick="openPanel('achievements')">🏆 ACHIEVEMENTS</button>
+   <button onclick="openPanel('stats')">📊 STATISTICS</button>
+  </div>
+  <div id="footer">GALACTIC ASSAULT · VERSION 2.0</div>
+ </div>
 </div>
 
-<div id="pauseScreen" class="overlay hidden">
-    <div class="panel">
-        <h1>PAUSED</h1>
-        <p>Время в галактике остановилось.</p>
-        <button class="main" id="resumeBtn">ПРОДОЛЖИТЬ</button>
-    </div>
+<!-- MODES -->
+<div class="screen hidden" id="modes">
+ <div class="panel">
+  <div class="topline"><h2>SELECT MISSION</h2><button onclick="backMenu()">← BACK</button></div>
+  <div class="grid">
+   <div class="card"><h3>♾️ Survival</h3><p>Survive increasingly difficult waves.</p><button onclick="startGame('survival')">SELECT</button></div>
+   <div class="card"><h3>📖 Campaign</h3><p>Complete missions and defeat the final boss.</p><button onclick="startGame('campaign')">SELECT</button></div>
+   <div class="card"><h3>💀 Boss Rush</h3><p>Fight a series of powerful bosses.</p><button onclick="startGame('boss')">SELECT</button></div>
+   <div class="card"><h3>🌌 Endless</h3><p>Infinite enemies. How far can you go?</p><button onclick="startGame('endless')">SELECT</button></div>
+   <div class="card"><h3>⏱️ Time Attack</h3><p>Earn as many points as possible in 90 seconds.</p><button onclick="startGame('time')">SELECT</button></div>
+  </div>
+ </div>
 </div>
 
-<div id="mobileHint">GALACTIC ASSAULT · SURVIVE THE WAVES</div>
+<!-- GENERAL PANELS -->
+<div class="screen hidden" id="panelScreen">
+ <div class="panel">
+  <div class="topline"><h2 id="panelTitle">HANGAR</h2><button onclick="backMenu()">← BACK</button></div>
+  <div class="topline"><span class="currency">◈ <span id="panelCredits">0</span> CREDITS</span></div>
+  <div id="panelContent"></div>
+ </div>
+</div>
+
+<!-- PAUSE -->
+<div class="screen hidden" id="pauseScreen">
+ <div class="panel" style="max-width:420px;text-align:center">
+  <h1>PAUSED</h1><p>Your mission is on hold.</p>
+  <button class="primary" onclick="resumeGame()">RESUME</button>
+  <button onclick="quitGame()">QUIT TO MENU</button>
+ </div>
+</div>
+
+<!-- END -->
+<div class="screen hidden" id="endScreen">
+ <div class="panel" style="max-width:480px;text-align:center">
+  <h1 id="endTitle">MISSION COMPLETE</h1>
+  <p id="endMessage"></p>
+  <h2>Score: <span id="endScore">0</span></h2>
+  <p>Credits earned: <span id="earned">0</span></p>
+  <button class="primary" onclick="backMenu()">CONTINUE</button>
+  <button onclick="startGame(currentMode)">RETRY</button>
+ </div>
+</div>
 
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-
-let W, H;
-function resize() {
-    W = canvas.width = innerWidth * devicePixelRatio;
-    H = canvas.height = innerHeight * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-    W = innerWidth;
-    H = innerHeight;
+// ============================================================
+// GALACTIC ASSAULT 2.0
+// One-file browser game. Progress is stored in localStorage.
+// ============================================================
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+let W=innerWidth,H=innerHeight,DPR=1;
+function resize(){
+ DPR=Math.min(devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*DPR;canvas.height=H*DPR;
+ ctx.setTransform(DPR,0,0,DPR,0,0);
 }
-addEventListener("resize", resize);
-resize();
+addEventListener("resize",resize);resize();
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>Math.random()*(b-a)+a;
 
-let state = "menu";
-let score = 0;
-let best = Number(localStorage.getItem("galacticBest") || 0);
-let hp = 100;
-let wave = 1;
-let frame = 0;
-let spawnTimer = 0;
-let shootTimer = 0;
-let enemies = [];
-let bullets = [];
-let enemyBullets = [];
-let particles = [];
-let stars = [];
-let keys = {};
-let pointer = { x: W/2, y: H/2, down: false };
+const ships=[
+ {name:"Interceptor",icon:"🚀",cost:0,hp:100,speed:5.1,damage:1,desc:"Balanced starter fighter."},
+ {name:"Phantom",icon:"👻",cost:350,hp:85,speed:7,damage:1,desc:"Fast and agile."},
+ {name:"Titan",icon:"🛡️",cost:600,hp:170,speed:3.7,damage:1,desc:"Heavy armor."},
+ {name:"Destroyer",icon:"☄️",cost:1000,hp:120,speed:4.5,damage:2,desc:"Powerful weapons."},
+ {name:"Nova",icon:"✨",cost:1800,hp:130,speed:6,damage:3,desc:"Advanced experimental ship."}
+];
+const weapons=[
+ {name:"Laser",icon:"⚡",cost:0,damage:1,rate:12,desc:"Standard laser cannon."},
+ {name:"Twin Laser",icon:"🔷",cost:300,damage:1,rate:13,desc:"Two simultaneous shots."},
+ {name:"Plasma",icon:"🟣",cost:650,damage:3,rate:22,desc:"Heavy plasma projectiles."},
+ {name:"Rapid Fire",icon:"🔥",cost:900,damage:1,rate:5,desc:"Very high fire rate."},
+ {name:"Rocket",icon:"🚀",cost:1400,damage:6,rate:35,desc:"Powerful explosive shots."}
+];
+const upgradeInfo=[
+ {id:"damage",name:"Weapon Power",desc:"Increase weapon damage.",base:150,max:10},
+ {id:"armor",name:"Armor Plating",desc:"Increase maximum health.",base:120,max:10},
+ {id:"speed",name:"Engine Boost",desc:"Increase movement speed.",base:140,max:8},
+ {id:"shield",name:"Energy Shield",desc:"Reduce incoming damage.",base:200,max:8}
+];
+const techs=[
+ {id:"tech1",name:"Advanced Targeting",desc:"+15% weapon damage.",cost:500},
+ {id:"tech2",name:"Reinforced Hull",desc:"+20 maximum health.",cost:450},
+ {id:"tech3",name:"Quantum Engine",desc:"+10% movement speed.",cost:600},
+ {id:"tech4",name:"Energy Recycling",desc:"+20% credits earned.",cost:800}
+];
 
-const player = {
-    x: W/2,
-    y: H-100,
-    speed: 5,
-    radius: 16,
-    invulnerable: 0
-};
-
-$("best").textContent = best;
-
-function makeStars() {
-    stars = [];
-    for (let i=0; i<130; i++) {
-        stars.push({
-            x: Math.random()*W,
-            y: Math.random()*H,
-            size: Math.random()*2+0.4,
-            speed: Math.random()*2+0.4
-        });
-    }
+let data=loadData();
+function defaultData(){return {
+ credits:0,selectedShip:0,selectedWeapon:0,
+ ships:[0],weapons:[0],
+ upgrades:{damage:0,armor:0,speed:0,shield:0},
+ tech:[],achievements:[],best:0,totalKills:0,totalGames:0,
+ totalCredits:0,missions:0
+};}
+function loadData(){
+ try{return {...defaultData(),...JSON.parse(localStorage.getItem("galacticSave")||"{}")};}
+ catch(e){return defaultData();}
 }
-makeStars();
-
-function updateHUD() {
-    $("score").textContent = score;
-    $("best").textContent = best;
-    $("wave").textContent = wave;
-    $("hp").textContent = Math.max(0,hp);
+function save(){
+ localStorage.setItem("galacticSave",JSON.stringify(data));
+ updateMenu();
+}
+function notify(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2100);
+}
+function updateMenu(){
+ $("menuCredits").textContent=data.credits;
+ $("panelCredits").textContent=data.credits;
+ $("pilotLevel").textContent=1+Math.floor(data.totalKills/20);
+}
+function showModes(){
+ hideAll();$("modes").classList.remove("hidden");
+}
+function backMenu(){
+ hideAll();$("mainMenu").classList.remove("hidden");
+ updateMenu();
+}
+function hideAll(){
+ ["mainMenu","modes","panelScreen","pauseScreen","endScreen"].forEach(id=>$(id).classList.add("hidden"));
+}
+function openPanel(type){
+ hideAll();$("panelScreen").classList.remove("hidden");
+ const titles={hangar:"SHIP HANGAR",shop:"UPGRADE BAY",tech:"TECHNOLOGY TREE",achievements:"ACHIEVEMENTS",stats:"STATISTICS"};
+ $("panelTitle").textContent=titles[type];
+ renderPanel(type);
+}
+function renderPanel(type){
+ const c=$("panelContent");c.innerHTML="";
+ $("panelCredits").textContent=data.credits;
+ if(type==="hangar"){
+  ships.forEach((s,i)=>{
+   const owned=data.ships.includes(i),selected=data.selectedShip===i;
+   c.innerHTML+=`<div class="card ${selected?"selected":""}">
+   <h3>${s.icon} ${s.name}</h3><p>${s.desc}</p>
+   <p>HP: ${s.hp} · Speed: ${s.speed} · Damage: ${s.damage}</p>
+   <button ${selected?"disabled":""} onclick="selectShip(${i})">${selected?"EQUIPPED":owned?"EQUIP":"BUY · "+s.cost+" ◈"}</button></div>`;
+  });
+ }
+ if(type==="shop"){
+  upgradeInfo.forEach(u=>{
+   let level=data.upgrades[u.id],price=Math.floor(u.base*Math.pow(1.65,level));
+   c.innerHTML+=`<div class="card"><h3>🛠️ ${u.name}</h3><p>${u.desc}</p>
+   <p>Level: ${level}/${u.max}</p><button ${level>=u.max?"disabled":""} onclick="buyUpgrade('${u.id}')">${level>=u.max?"MAX LEVEL":"UPGRADE · "+price+" ◈"}</button></div>`;
+  });
+  weapons.forEach((w,i)=>{
+   const owned=data.weapons.includes(i),selected=data.selectedWeapon===i;
+   c.innerHTML+=`<div class="card"><h3>${w.icon} ${w.name}</h3><p>${w.desc}</p>
+   <p>Damage: ${w.damage} · Fire rate: ${w.rate}</p>
+   <button ${selected?"disabled":""} onclick="selectWeapon(${i})">${selected?"EQUIPPED":owned?"EQUIP":"BUY · "+w.cost+" ◈"}</button></div>`;
+  });
+ }
+ if(type==="tech"){
+  techs.forEach(t=>{
+   const owned=data.tech.includes(t.id);
+   c.innerHTML+=`<div class="card"><h3>⚛️ ${t.name}</h3><p>${t.desc}</p>
+   <button ${owned?"disabled":""} onclick="buyTech('${t.id}')">${owned?"RESEARCHED":"RESEARCH · "+t.cost+" ◈"}</button></div>`;
+  });
+ }
+ if(type==="achievements"){
+  const list=[
+   ["first","First Contact","Destroy your first enemy."],
+   ["ten","Ace Pilot","Destroy 10 enemies."],
+   ["hundred","Veteran","Destroy 100 enemies."],
+   ["boss","Giant Slayer","Defeat a boss."],
+   ["rich","Space Tycoon","Earn 1000 credits in total."],
+   ["campaign","Campaign Hero","Complete the campaign."],
+   ["survive","Survivor","Reach wave 10."]
+  ];
+  list.forEach(a=>{
+   const done=data.achievements.includes(a[0]);
+   c.innerHTML+=`<div class="card"><h3>${done?"🏆":"🔒"} ${a[1]}</h3><p>${a[2]}</p><p>${done?"COMPLETED":"NOT COMPLETED"}</p></div>`;
+  });
+ }
+ if(type==="stats"){
+  c.innerHTML=`<div class="grid">
+   <div class="card"><h3>${data.totalKills}</h3><p>Total enemies destroyed</p></div>
+   <div class="card"><h3>${data.best}</h3><p>Best score</p></div>
+   <div class="card"><h3>${data.totalGames}</h3><p>Missions played</p></div>
+   <div class="card"><h3>${data.totalCredits}</h3><p>Credits earned overall</p></div>
+   <div class="card"><h3>${data.missions}</h3><p>Campaign missions completed</p></div>
+  </div><button class="danger" onclick="resetSave()">RESET ALL SAVE DATA</button>`;
+ }
+}
+function selectShip(i){
+ if(!data.ships.includes(i)){
+  if(data.credits<ships[i].cost)return notify("Not enough credits!");
+  data.credits-=ships[i].cost;data.ships.push(i);
+ }
+ data.selectedShip=i;save();renderPanel("hangar");notify("Ship equipped!");
+}
+function selectWeapon(i){
+ if(!data.weapons.includes(i)){
+  if(data.credits<weapons[i].cost)return notify("Not enough credits!");
+  data.credits-=weapons[i].cost;data.weapons.push(i);
+ }
+ data.selectedWeapon=i;save();renderPanel("shop");notify("Weapon equipped!");
+}
+function buyUpgrade(id){
+ const u=upgradeInfo.find(x=>x.id===id),lv=data.upgrades[id];
+ const price=Math.floor(u.base*Math.pow(1.65,lv));
+ if(lv>=u.max)return;
+ if(data.credits<price)return notify("Not enough credits!");
+ data.credits-=price;data.upgrades[id]++;save();renderPanel("shop");notify("Upgrade installed!");
+}
+function buyTech(id){
+ const t=techs.find(x=>x.id===id);
+ if(data.tech.includes(id))return;
+ if(data.credits<t.cost)return notify("Not enough credits!");
+ data.credits-=t.cost;data.tech.push(id);save();renderPanel("tech");notify("Technology researched!");
+}
+function resetSave(){
+ if(!confirm("Delete all progress permanently?"))return;
+ localStorage.removeItem("galacticSave");data=defaultData();save();renderPanel("stats");
 }
 
-function startGame() {
-    score = 0;
-    hp = 100;
-    wave = 1;
-    frame = 0;
-    spawnTimer = 0;
-    shootTimer = 0;
-    enemies = [];
-    bullets = [];
-    enemyBullets = [];
-    particles = [];
-    player.x = W/2;
-    player.y = H-100;
-    player.invulnerable = 0;
-    state = "playing";
-    $("menu").classList.add("hidden");
-    $("gameOver").classList.add("hidden");
-    $("pauseScreen").classList.add("hidden");
-    $("hud").classList.remove("hidden");
-    updateHUD();
+// GAME STATE
+let state="menu",currentMode="survival",score=0,wave=1,hp=100;
+let runCredits=0,kills=0,frame=0,remaining=90,spawnTimer=0,fireTimer=0;
+let enemies=[],shots=[],enemyShots=[],particles=[],objects=[],stars=[];
+let boss=null,eventType="",eventTimer=0,player;
+let input={left:false,right:false,up:false,down:false,fire:false};
+let campaignStage=0,bossesDefeated=0;
+
+function shipStats(){
+ const s=ships[data.selectedShip],u=data.upgrades,t=data.tech;
+ return {
+  hp:s.hp+u.armor*12+(t.includes("tech2")?20:0),
+  speed:s.speed+u.speed*.22,
+  damage:s.damage+u.damage*.35,
+  shield:u.shield,
+  weapon:weapons[data.selectedWeapon]
+ };
 }
-
-function pauseGame() {
-    if (state !== "playing") return;
-    state = "paused";
-    $("pauseScreen").classList.remove("hidden");
+function startGame(mode){
+ currentMode=mode;hideAll();
+ $("hud").style.display="flex";$("mobile").style.display="flex";
+ $("bossbar").style.display="none";
+ const st=shipStats();
+ hp=st.hp;score=0;wave=1;runCredits=0;kills=0;frame=0;
+ remaining=90;spawnTimer=30;fireTimer=0;
+ enemies=[];shots=[];enemyShots=[];particles=[];objects=[];
+ boss=null;eventType="";eventTimer=900;
+ player={x:W/2,y:H*.78,r:15,invuln:0};
+ campaignStage=0;bossesDefeated=0;
+ data.totalGames++;save();state="playing";
+ updateHUD();
+ if(mode==="boss")spawnBoss();
+ if(mode==="campaign")notify("CAMPAIGN: CLEAR THE SECTOR");
+ if(mode==="time")notify("90 SECONDS. GO!");
 }
-
-function resumeGame() {
-    if (state !== "paused") return;
-    state = "playing";
-    $("pauseScreen").classList.add("hidden");
+function updateHUD(){
+ $("score").textContent=score;
+ $("runCredits").textContent=runCredits;
+ $("wave").textContent=wave;
+ $("hp").textContent=Math.max(0,Math.ceil(hp));
 }
-
-function endGame() {
-    state = "over";
-    $("hud").classList.add("hidden");
-    $("finalScore").textContent = score;
-    $("finalBest").textContent = best;
-    $("gameOver").classList.remove("hidden");
+function pauseGame(){
+ if(state!=="playing")return;
+ state="paused";$("pauseScreen").classList.remove("hidden");
 }
+function resumeGame(){state="playing";$("pauseScreen").classList.add("hidden");}
+function quitGame(){
+ state="menu";$("hud").style.display="none";$("mobile").style.display="none";
+ $("bossbar").style.display="none";backMenu();
+}
+$("pauseBtn").onclick=pauseGame;
 
-$("startBtn").onclick = startGame;
-$("restartBtn").onclick = startGame;
-$("pauseBtn").onclick = pauseGame;
-$("resumeBtn").onclick = resumeGame;
+function spawnEnemy(){
+ const type=Math.random();
+ let e={
+  x:rand(30,W-30),y:-35,r:14,hp:1,max:1,
+  speed:rand(1.2,2.2)+wave*.12,shoot:rand(80,170),
+  type:"fighter",phase:0
+ };
+ if(type>.72){e.type="heavy";e.r=23;e.hp=e.max=4;e.speed*=.65;}
+ if(type>.91){e.type="drone";e.r=12;e.hp=e.max=1;e.speed*=1.5;}
+ enemies.push(e);
+}
+function spawnBoss(){
+ const n=bossesDefeated+1;
+ boss={x:W/2,y:-100,r:55,max:100+n*65,hp:100+n*65,
+  phase:1,attack:80,name:["VOID DESTROYER","NEBULA TITAN","THE OBLIVION"][Math.min(n-1,2)]};
+ $("bossName").textContent=boss.name;
+ $("bossbar").style.display="block";
+}
+function shoot(){
+ const w=shipStats().weapon;
+ const damage=w.damage+shipStats().damage-1;
+ const add=(x)=>shots.push({x,y:player.y-20,vy:-10,damage,r:w.name==="Rocket"?6:4});
+ if(w.name==="Twin Laser"){add(player.x-9);add(player.x+9);}
+ else add(player.x);
+ if(w.name==="Rocket"){
+  shots[shots.length-1].vy=-7;
+ }
+ fireTimer=w.rate;
+}
+function burst(x,y,color,n=12){
+ for(let i=0;i<n;i++){
+  let a=rand(0,Math.PI*2),v=rand(1,5);
+  particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(20,45),color,r:rand(1,4)});
+ }
+}
+function addCredits(n){
+ const bonus=data.tech.includes("tech4")?1.2:1;
+ runCredits+=Math.floor(n*bonus);
+}
+function hitPlayer(amount){
+ if(player.invuln>0)return;
+ const reduction=shipStats().shield;
+ hp-=amount*Math.max(.45,1-reduction*.055);
+ player.invuln=40;
+ burst(player.x,player.y,"#ff5878",10);
+ if(hp<=0)finish(false);
+}
+function awardKill(e){
+ score+=e.type==="heavy"?30:10;
+ kills++;data.totalKills++;addCredits(e.type==="heavy"?15:5);
+ burst(e.x,e.y,e.type==="heavy"?"#ffad55":"#ff4e89",18);
+ checkAchievements();
+}
+function checkAchievements(){
+ const unlock=(id,msg)=>{
+  if(!data.achievements.includes(id)){data.achievements.push(id);notify("🏆 "+msg);save();}
+ };
+ if(data.totalKills>=1)unlock("first","First Contact");
+ if(data.totalKills>=10)unlock("ten","Ace Pilot");
+ if(data.totalKills>=100)unlock("hundred","Veteran");
+ if(data.totalCredits+runCredits>=1000)unlock("rich","Space Tycoon");
+ if(wave>=10)unlock("survive","Survivor");
+}
+function finish(win){
+ if(state==="ended")return;
+ state="ended";
+ if(boss) $("bossbar").style.display="none";
+ $("hud").style.display="none";$("mobile").style.display="none";
+ if(score>data.best)data.best=score;
+ data.credits+=runCredits;
+ data.totalCredits+=runCredits;
+ if(win&&currentMode==="campaign"){
+  data.missions++;data.achievements.push("campaign");
+ }
+ if(bossesDefeated>0&&!data.achievements.includes("boss"))data.achievements.push("boss");
+ save();
+ $("endTitle").textContent=win?"MISSION COMPLETE":"SHIP DESTROYED";
+ $("endMessage").textContent=win?"The sector is secure. Excellent work, pilot.":"Your ship has been destroyed. The galaxy awaits your return.";
+ $("endScore").textContent=score;$("earned").textContent=runCredits;
+ $("endScreen").classList.remove("hidden");
+}
+function update(){
+ if(state!=="playing")return;
+ frame++;
+ for(const s of stars){s.y+=s.speed;if(s.y>H){s.y=0;s.x=rand(0,W);}}
+ const st=shipStats();
+ let mx=(input.right?1:0)-(input.left?1:0);
+ let my=(input.down?1:0)-(input.up?1:0);
+ if(pointer.active){
+  player.x+=(pointer.x-player.x)*.16;
+  player.y+=(pointer.y-player.y)*.16;
+ }else{
+  player.x+=mx*st.speed;player.y+=my*st.speed;
+ }
+ player.x=clamp(player.x,18,W-18);player.y=clamp(player.y,30,H-30);
+ if(player.invuln>0)player.invuln--;
+ if(fireTimer>0)fireTimer--;
+ if(input.fire||pointer.fire||!pointer.active&&false){
+  if(fireTimer<=0)shoot();
+ }
+ if(fireTimer<=0&&input.fire===false&&pointer.fire===false){} 
+ if(currentMode==="time"){
+  remaining-=1/60;
+  if(remaining<=0){finish(true);return;}
+ }
+ if(currentMode==="campaign"){
+  wave=campaignStage+1;
+ }else wave=Math.floor(kills/12)+1;
+ spawnTimer--;
+ if(spawnTimer<=0&&(!boss||currentMode!=="boss")){
+  if(currentMode!=="boss")spawnEnemy();
+  spawnTimer=Math.max(22,80-wave*4);
+ }
+ if(currentMode==="campaign"&&kills>=(campaignStage+1)*12&&!boss){
+  campaignStage++;
+  if(campaignStage>=5){finish(true);return;}
+  spawnBoss();notify("BOSS INCOMING!");
+ }
+ if((currentMode==="survival"||currentMode==="endless")&&wave%5===0&&kills>0&&kills%60===0&&!boss){
+  spawnBoss();
+ }
+ // Random space events
+ eventTimer--;
+ if(eventTimer<=0){
+  eventTimer=rand(700,1100);
+  eventType=["METEOR SHOWER","ASTEROID FIELD","NEBULA","ANOMALY"][Math.floor(Math.random()*4)];
+  notify("SPACE EVENT: "+eventType);
+  if(eventType==="ASTEROID FIELD"||eventType==="METEOR SHOWER"){
+   for(let i=0;i<9;i++)objects.push({x:rand(15,W-15),y:-30-i*45,r:rand(9,19),vy:rand(2,4),type:"rock"});
+  }
+ }
+ for(const o of objects){
+  o.y+=o.vy;
+  if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.r)hitPlayer(8);
+ }
+ objects=objects.filter(o=>o.y<H+40);
+ // Enemies
+ for(const e of enemies){
+  e.y+=e.speed;
+  e.x+=Math.sin((frame+e.y)*.012)*(e.type==="drone"?2:.6);
+  e.shoot--;
+  if(e.shoot<=0){
+   enemyShots.push({x:e.x,y:e.y+10,vx:(player.x-e.x)*.002,vy:3+wave*.08});
+   e.shoot=rand(100,180);
+  }
+  if(Math.hypot(player.x-e.x,player.y-e.y)<player.r+e.r)hitPlayer(18);
+ }
+ // Boss movement and attacks
+ if(boss){
+  boss.y+=(boss.y<115?2:0);
+  boss.x=W/2+Math.sin(frame*.012)*W*.27;
+  boss.phase=boss.hp<boss.max*.35?3:boss.hp<boss.max*.7?2:1;
+  boss.attack--;
+  if(boss.attack<=0){
+   const count=boss.phase===3?9:boss.phase===2?6:3;
+   for(let i=0;i<count;i++){
+    let angle=Math.PI*.2+(Math.PI*.6)*(i/Math.max(1,count-1));
+    enemyShots.push({x:boss.x,y:boss.y+30,vx:Math.cos(angle)*3,vy:Math.sin(angle)*3+1.5});
+   }
+   boss.attack=boss.phase===3?35:boss.phase===2?55:80;
+  }
+  if(Math.hypot(player.x-boss.x,player.y-boss.y)<player.r+boss.r)hitPlayer(25);
+  $("bossHealth").style.width=(100*boss.hp/boss.max)+"%";
+ }
+ // Shots
+ for(const b of shots){
+  b.y+=b.vy;
+  for(const e of enemies){
+   if(!b.dead&&Math.hypot(b.x-e.x,b.y-e.y)<b.r+e.r){
+    b.dead=true;e.hp-=b.damage;burst(b.x,b.y,"#8dfaff",4);
+    if(e.hp<=0)e.dead=true;
+   }
+  }
+  if(boss&&!b.dead&&Math.hypot(b.x-boss.x,b.y-boss.y)<boss.r+b.r){
+   b.dead=true;boss.hp-=b.damage;burst(b.x,b.y,"#8dfaff",3);
+   if(boss.hp<=0){
+    burst(boss.x,boss.y,"#ffb347",65);boss=null;
+    $("bossbar").style.display="none";
+    bossesDefeated++;score+=250;addCredits(120);
+    notify("BOSS DEFEATED! +120 CREDITS");
+    if(currentMode==="boss"&&bossesDefeated>=5){finish(true);return;}
+    if(currentMode==="campaign"&&campaignStage>=5){finish(true);return;}
+   }
+  }
+ }
+ shots=shots.filter(b=>!b.dead&&b.y>-30);
+ for(const b of enemyShots){
+  b.x+=b.vx;b.y+=b.vy;
+  if(Math.hypot(player.x-b.x,player.y-b.y)<player.r+5){b.dead=true;hitPlayer(10);}
+ }
+ enemyShots=enemyShots.filter(b=>!b.dead&&b.y<H+30);
+ for(const e of enemies)if(e.dead)awardKill(e);
+ enemies=enemies.filter(e=>!e.dead&&e.y<H+50);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.life--;}
+ particles=particles.filter(p=>p.life>0);
+ updateHUD();
+}
+function drawShip(x,y,color,size=1){
+ ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+ ctx.shadowBlur=18;ctx.shadowColor=color;ctx.fillStyle=color;
+ ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(16,15);ctx.lineTo(0,8);ctx.lineTo(-16,15);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(0,-5,4,7,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#ff9b49";ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(0,25+Math.random()*7);ctx.lineTo(5,13);ctx.fill();
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#050816";ctx.fillRect(0,0,W,H);
+ for(const s of stars){ctx.fillStyle=`rgba(160,210,255,${.3+s.z})`;ctx.fillRect(s.x,s.y,s.size,s.size);}
+ const g=ctx.createRadialGradient(W*.5,H*.45,5,W*.5,H*.45,H*.75);
+ g.addColorStop(0,"#18345a55");g.addColorStop(1,"#05081600");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(const o of objects){
+  ctx.fillStyle="#9b8d85";ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();
+  ctx.strokeStyle="#d6c0a3";ctx.stroke();
+ }
+ for(const b of shots){
+  ctx.shadowBlur=14;ctx.shadowColor="#00eaff";ctx.fillStyle="#a9faff";
+  ctx.fillRect(b.x-2,b.y-9,4,14);
+ }
+ ctx.shadowBlur=0;
+ for(const e of enemies){
+  drawShip(e.x,e.y,e.type==="heavy"?"#ff9e45":e.type==="drone"?"#b17aff":"#ff477d",e.type==="heavy"?1.15:.75);
+  if(e.max>1){
+   ctx.fillStyle="#30182b";ctx.fillRect(e.x-17,e.y-29,34,4);
+   ctx.fillStyle="#ff9b48";ctx.fillRect(e.x-17,e.y-29,34*e.hp/e.max,4);
+  }
+ }
+ for(const b of enemyShots){
+  ctx.fillStyle="#ff5079";ctx.shadowBlur=12;ctx.shadowColor="#ff1744";
+  ctx.beginPath();ctx.arc(b.x,b.y,5,0,7);ctx.fill();
+ }
+ ctx.shadowBlur=0;
+ if(boss){
+  ctx.save();ctx.translate(boss.x,boss.y);
+  ctx.shadowBlur=25;ctx.shadowColor="#c04aff";ctx.fillStyle="#7735a5";
+  ctx.beginPath();
+  for(let i=0;i<12;i++){
+   let a=i*Math.PI/6,r=i%2?boss.r*.75:boss.r;
+   ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+  }
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ff6caa";ctx.fillRect(-boss.r*.45,-7,boss.r*.9,14);
+  ctx.restore();
+ }
+ if(player&&state!=="menu"&&state!=="ended"){
+  if(player.invuln===0||frame%8<4)drawShip(player.x,player.y,"#38dfff");
+ }
+ for(const p of particles){
+  ctx.globalAlpha=clamp(p.life/40,0,1);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ if(state==="playing"&&currentMode==="time"){
+  ctx.fillStyle="#fff";ctx.font="bold 16px Arial";ctx.textAlign="center";
+  ctx.fillText("TIME: "+Math.ceil(remaining),W/2,30);
+ }
+ if(eventType==="NEBULA"&&state==="playing"){
+  ctx.fillStyle="#6b4ca022";ctx.fillRect(0,0,W,H);
+ }
+}
+function loop(){update();draw();requestAnimationFrame(loop);}
+for(let i=0;i<140;i++)stars.push({x:rand(0,W),y:rand(0,H),size:rand(.5,2),speed:rand(.3,1.8),z:rand(0,.5)});
 
-addEventListener("keydown", e => {
-    keys[e.key.toLowerCase()] = true;
-    if ([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase())) e.preventDefault();
-    if (e.key === "Escape") {
-        if (state === "playing") pauseGame();
-        else if (state === "paused") resumeGame();
-    }
+// Keyboard
+addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+ if(k==="a"||k==="arrowleft")input.left=true;
+ if(k==="d"||k==="arrowright")input.right=true;
+ if(k==="w"||k==="arrowup")input.up=true;
+ if(k==="s"||k==="arrowdown")input.down=true;
+ if(k===" ")input.fire=true;
+ if(k==="escape"){if(state==="playing")pauseGame();else if(state==="paused")resumeGame();}
 });
-addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
-
-canvas.addEventListener("pointermove", e => {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
+addEventListener("keyup",e=>{
+ const k=e.key.toLowerCase();
+ if(k==="a"||k==="arrowleft")input.left=false;
+ if(k==="d"||k==="arrowright")input.right=false;
+ if(k==="w"||k==="arrowup")input.up=false;
+ if(k==="s"||k==="arrowdown")input.down=false;
+ if(k===" ")input.fire=false;
 });
-canvas.addEventListener("pointerdown", e => {
-    pointer.down = true;
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
+
+// Mouse / touch aiming
+let pointer={x:W/2,y:H*.75,active:false,fire:false};
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerType==="mouse"||e.pointerType==="pen"){
+  pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;
+ }
 });
-addEventListener("pointerup", () => pointer.down = false);
+canvas.addEventListener("pointerdown",e=>{
+ pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;
+ pointer.fire=true;
+});
+addEventListener("pointerup",()=>pointer.fire=false);
+canvas.addEventListener("pointerleave",()=>{if(!pointer.fire)pointer.active=false;});
 
-function explosion(x,y,color="#00d9ff",amount=12) {
-    for(let i=0;i<amount;i++) {
-        const a = Math.random()*Math.PI*2;
-        const speed = Math.random()*4+1;
-        particles.push({
-            x,y,
-            vx:Math.cos(a)*speed,
-            vy:Math.sin(a)*speed,
-            life:30+Math.random()*20,
-            color,
-            size:Math.random()*3+1
-        });
-    }
+// Mobile buttons
+function holdButton(id,key){
+ const b=$(id);
+ b.addEventListener("pointerdown",e=>{e.preventDefault();input[key]=true;b.classList.add("active");});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{input[key]=false;b.classList.remove("active");}));
 }
+holdButton("leftBtn","left");holdButton("rightBtn","right");holdButton("fireBtn","fire");
 
-function spawnEnemy() {
-    const heavy = Math.random() < Math.min(0.12+wave*0.015,0.35);
-    enemies.push({
-        x: Math.random()*(W-60)+30,
-        y: -30,
-        radius: heavy ? 22 : 15,
-        hp: heavy ? 3 : 1,
-        maxHp: heavy ? 3 : 1,
-        speed: (heavy ? 1.2 : 2) + wave*0.13,
-        shoot: Math.random()*150+70,
-        heavy
-    });
-}
-
-function shoot() {
-    if (shootTimer > 0) return;
-    bullets.push({
-        x:player.x,
-        y:player.y-20,
-        vx:0,
-        vy:-10,
-        damage:1
-    });
-    shootTimer = 12;
-}
-
-function update() {
-    if (state !== "playing") return;
-    frame++;
-
-    // Background
-    for (const s of stars) {
-        s.y += s.speed;
-        if (s.y > H) {
-            s.y = 0;
-            s.x = Math.random()*W;
-        }
-    }
-
-    // Movement
-    let dx = 0, dy = 0;
-    if (keys["a"] || keys["arrowleft"]) dx--;
-    if (keys["d"] || keys["arrowright"]) dx++;
-    if (keys["w"] || keys["arrowup"]) dy--;
-    if (keys["s"] || keys["arrowdown"]) dy++;
-
-    if (pointer.down) {
-        player.x += (pointer.x-player.x)*0.16;
-        player.y += (pointer.y-player.y)*0.16;
-    } else {
-        player.x += dx*player.speed;
-        player.y += dy*player.speed;
-    }
-
-    player.x = Math.max(20,Math.min(W-20,player.x));
-    player.y = Math.max(30,Math.min(H-30,player.y));
-
-    if (keys[" "] || pointer.down) shoot();
-    if (shootTimer>0) shootTimer--;
-    if (player.invulnerable>0) player.invulnerable--;
-
-    // Waves
-    wave = Math.floor(score/150)+1;
-    spawnTimer--;
-    if (spawnTimer<=0) {
-        spawnEnemy();
-        spawnTimer = Math.max(20,75-wave*4);
-    }
-
-    // Player bullets
-    for (let b of bullets) b.y += b.vy;
-    bullets = bullets.filter(b => b.y > -20);
-
-    // Enemy behavior
-    for (let e of enemies) {
-        e.y += e.speed;
-        e.shoot--;
-        if (e.shoot<=0 && e.y>0 && e.y<H-100) {
-            enemyBullets.push({
-                x:e.x,y:e.y+10,
-                vx:(player.x-e.x)*0.003,
-                vy:3+wave*0.08
-            });
-            e.shoot = 120+Math.random()*70;
-        }
-    }
-
-    for (let b of enemyBullets) {
-        b.x += b.vx;
-        b.y += b.vy;
-    }
-    enemyBullets = enemyBullets.filter(b=>b.y<H+20);
-
-    // Bullet vs enemy
-    for (let b of bullets) {
-        for (let e of enemies) {
-            if (Math.hypot(b.x-e.x,b.y-e.y)<e.radius+5 && !b.dead) {
-                b.dead = true;
-                e.hp--;
-                explosion(b.x,b.y,"#58eaff",4);
-                if(e.hp<=0) {
-                    e.dead = true;
-                    score += e.heavy ? 30 : 10;
-                    explosion(e.x,e.y,e.heavy?"#ff9b43":"#ff3d80",e.heavy?25:15);
-                }
-            }
-        }
-    }
-    bullets = bullets.filter(b=>!b.dead);
-    enemies = enemies.filter(e=>!e.dead && e.y<H+50);
-
-    // Enemy collision
-    for (let e of enemies) {
-        if (Math.hypot(player.x-e.x,player.y-e.y)<player.radius+e.radius) {
-            e.dead = true;
-            explosion(e.x,e.y,"#ff3d80",15);
-            if(player.invulnerable<=0) {
-                hp -= 20;
-                player.invulnerable = 50;
-            }
-        }
-    }
-    enemies = enemies.filter(e=>!e.dead);
-
-    // Enemy projectiles hit player
-    for (let b of enemyBullets) {
-        if (!b.dead && Math.hypot(player.x-b.x,player.y-b.y)<player.radius+5) {
-            b.dead = true;
-            if(player.invulnerable<=0) {
-                hp -= 10;
-                player.invulnerable = 35;
-                explosion(player.x,player.y,"#ff4141",8);
-            }
-        }
-    }
-    enemyBullets = enemyBullets.filter(b=>!b.dead);
-
-    // Particles
-    for (let p of particles) {
-        p.x+=p.vx;
-        p.y+=p.vy;
-        p.vx*=0.97;
-        p.vy*=0.97;
-        p.life--;
-    }
-    particles = particles.filter(p=>p.life>0);
-
-    if(score>best) {
-        best=score;
-        localStorage.setItem("galacticBest",best);
-    }
-
-    updateHUD();
-    if(hp<=0) endGame();
-}
-
-function drawShip(x,y,color,enemy=false) {
-    ctx.save();
-    ctx.translate(x,y);
-    if(enemy) ctx.rotate(Math.PI);
-    ctx.shadowBlur=18;
-    ctx.shadowColor=color;
-    ctx.fillStyle=color;
-    ctx.beginPath();
-    ctx.moveTo(0,-22);
-    ctx.lineTo(15,15);
-    ctx.lineTo(0,9);
-    ctx.lineTo(-15,15);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle="#ffffff";
-    ctx.beginPath();
-    ctx.arc(0,-5,4,0,Math.PI*2);
-    ctx.fill();
-    ctx.restore();
-}
-
-function draw() {
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#050713";
-    ctx.fillRect(0,0,W,H);
-
-    // Stars
-    for(let s of stars) {
-        ctx.fillStyle=`rgba(170,220,255,${0.35+s.size/4})`;
-        ctx.fillRect(s.x,s.y,s.size,s.size);
-    }
-
-    // Nebula glow
-    const gradient=ctx.createRadialGradient(W*0.5,H*0.45,10,W*0.5,H*0.45,H*0.7);
-    gradient.addColorStop(0,"#10244a33");
-    gradient.addColorStop(1,"#05071300");
-    ctx.fillStyle=gradient;
-    ctx.fillRect(0,0,W,H);
-
-    // Player bullets
-    for(let b of bullets) {
-        ctx.shadowBlur=15;
-        ctx.shadowColor="#00eaff";
-        ctx.fillStyle="#9cfaff";
-        ctx.fillRect(b.x-2,b.y-10,4,16);
-    }
-    ctx.shadowBlur=0;
-
-    // Enemies
-    for(let e of enemies) {
-        drawShip(e.x,e.y,e.heavy?"#ff9d43":"#ff3f79",true);
-        if(e.heavy) {
-            ctx.fillStyle="#291a26";
-            ctx.fillRect(e.x-20,e.y-32,40,4);
-            ctx.fillStyle="#ffad42";
-            ctx.fillRect(e.x-20,e.y-32,40*(e.hp/e.maxHp),4);
-        }
-    }
-
-    // Enemy bullets
-    for(let b of enemyBullets) {
-        ctx.fillStyle="#ff526b";
-        ctx.shadowBlur=12;
-        ctx.shadowColor="#ff1744";
-        ctx.beginPath();
-        ctx.arc(b.x,b.y,5,0,Math.PI*2);
-        ctx.fill();
-    }
-    ctx.shadowBlur=0;
-
-    // Player
-    if(state==="playing" || state==="paused") {
-        if(player.invulnerable===0 || frame%8<4)
-            drawShip(player.x,player.y,"#28dfff");
-        // Engine
-        ctx.fillStyle="#ff9d43";
-        ctx.shadowBlur=15;
-        ctx.shadowColor="#ff9d43";
-        ctx.beginPath();
-        ctx.moveTo(player.x-5,player.y+12);
-        ctx.lineTo(player.x,player.y+27+Math.random()*7);
-        ctx.lineTo(player.x+5,player.y+12);
-        ctx.fill();
-        ctx.shadowBlur=0;
-    }
-
-    // Explosions
-    for(let p of particles) {
-        ctx.globalAlpha=Math.max(0,p.life/45);
-        ctx.fillStyle=p.color;
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-        ctx.fill();
-    }
-    ctx.globalAlpha=1;
-}
-
-function loop() {
-    update();
-    draw();
-    requestAnimationFrame(loop);
-}
+updateMenu();
+backMenu();
 loop();
 </script>
 </body>
