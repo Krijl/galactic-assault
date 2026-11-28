@@ -21,7 +21,7 @@
 
 ## 🌐 Play Online
 
-[Play Galactic Assault](https://krijl.github.io/mrkrijl.github.io/)
+[Play Galactic Assault](https://krijl.github.io/galactic-assault/)
 
 ## 🛠️ Built With
 
