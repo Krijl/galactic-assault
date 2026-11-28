@@ -1,71 +1,73 @@
 # 🌌 Galactic Assault
 
-**Galactic Assault** is a browser-based space shooter. Pilot your ship, fight enemy waves, take on powerful bosses, and upgrade your fleet.
+**Galactic Assault** — космический браузерный шутер. Управляй звездолётом, отражай атаки врагов, сражайся с боссами и развивай свой флот!
 
-🚀 **[Play Galactic Assault](https://krijl.github.io/galactic-assault/)**
+🚀 **[Играть в Galactic Assault](https://krijl.github.io/galactic-assault/)**
 
-## 🎮 Game Features
+## 🎮 Возможности
 
-- **5 Game Modes:** Survival, Campaign, Boss Rush, Endless, and Time Attack.
-- **5 Ships:** Interceptor, Phantom, Titan, Destroyer, and Nova.
-- **5 Weapons:** Laser, Twin Laser, Plasma, Rapid Fire, and Rocket.
-- **Ship Upgrades:** Improve weapon power, armor, speed, and shields.
-- **Technology Tree:** Research bonuses for damage, health, movement speed, and credits.
-- **Enemies & Bosses:** Fight different enemy types and powerful bosses.
-- **Space Events:** Meteor showers, asteroid fields, nebulae, and anomalies.
-- **Progression:** Earn credits, unlock ships and weapons, and complete achievements.
-- **Statistics:** Track your score, destroyed enemies, missions, and earned credits.
+- **5 режимов игры:**
+  - **Выживание** — переживи как можно больше волн.
+  - **Кампания** — пройди пять этапов и сразись с боссами.
+  - **Босс-раш** — победи пять боссов подряд.
+  - **Бесконечность** — сражайся без конца.
+  - **На время** — набери максимум очков за 90 секунд.
+- **5 кораблей:** Перехватчик, Фантом, Титан, Разрушитель и Нова.
+- **5 видов оружия:** Лазер, Двойной лазер, Плазма, Скорострел и Ракеты.
+- **Модернизация:** улучшай оружие, броню, двигатель и энергетический щит.
+- **Дерево технологий:** исследуй бонусы к урону, прочности, скорости и заработку кредитов.
+- **Противники и боссы:** сражайся с несколькими типами врагов и крупными боссами с разными фазами атаки.
+- **Космические события:** метеоритные дожди, пояса астероидов, туманности и аномалии.
+- **Развитие пилота:** зарабатывай кредиты, открывай корабли и оружие, получай достижения.
+- **Статистика:** следи за счётом, уничтоженными врагами, миссиями и кредитами.
 
-## 🕹️ Controls
+## 🕹️ Управление
 
-| Input | Action |
+| Клавиши / действие | Функция |
 |---|---|
-| `WASD` or Arrow Keys | Move the ship |
-| `Space` | Fire |
-| Mouse movement | Aim and move |
-| Mouse button | Fire |
-| `Esc` | Pause or resume |
+| `WASD` или стрелки | Движение корабля |
+| `Пробел` | Стрельба |
+| Движение мыши | Перемещение корабля |
+| Левая кнопка мыши | Стрельба |
+| `Esc` | Пауза / продолжение |
+| Сенсорный экран | Кнопки управления или касание игрового поля |
 
-On touch devices, use the on-screen controls or touch the play area to move and fire.
+## 💾 Сохранения
 
-## 💾 Save Data
+Прогресс автоматически сохраняется в браузере через `localStorage`.
 
-Your progress is saved locally in your browser using `localStorage`.
+Сохраняются:
+- Кредиты.
+- Открытые корабли и оружие.
+- Улучшения и изученные технологии.
+- Достижения.
+- Статистика и лучший результат.
 
-Saved data includes:
-- Credits
-- Unlocked ships and weapons
-- Upgrades and researched technologies
-- Achievements
-- Statistics and high score
+**Важно:** сохранения находятся в текущем браузере и не синхронизируются между устройствами. Очистка данных сайта может удалить прогресс.
 
-**Note:** Saves are stored in the current browser and are not automatically synchronized between devices. Clearing browser site data may erase your progress.
-
-## 🌐 Play Online
-
-Hosted with **GitHub Pages**:
-
-**[https://krijl.github.io/galactic-assault/](https://krijl.github.io/galactic-assault/)**
-
-## 🛠️ Built With
+## 🛠️ Технологии
 
 - HTML5
 - CSS3
 - JavaScript
 - Canvas API
 
-The game is a lightweight, single-page project. It does not require a separate game server or installation.
+Это одностраничная браузерная игра. Отдельный игровой сервер и установка не требуются.
 
-## 💻 Run Locally
+## 💻 Запуск на компьютере
 
-1. Clone or download this repository.
-2. Open `index.html` in a modern web browser.
-3. Play!
+1. Скачай или клонируй репозиторий.
+2. Открой `index.html` в современном браузере.
+3. Играй!
 
-## 📜 License
+## 🌐 Онлайн-версия
 
-This project is provided for personal and educational use.
+**[https://krijl.github.io/galactic-assault/](https://krijl.github.io/galactic-assault/)**
+
+## 📜 Лицензия
+
+Проект предназначен для личного и образовательного использования.
 
 ---
 
-*The galaxy is your battlefield.* ✨
+*Галактика — твоё поле битвы.* ✨
