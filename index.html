@@ -25,12 +25,72 @@
 .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}
 .setting-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:12px 14px;background:#0b1930;border:1px solid #294666;border-radius:11px;color:#d9eaff}
 .setting-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.setting-card input[type=range]{width:min(42%,150px);accent-color:var(--cyan)}
-.setting-card input[type=checkbox]{width:20px;height:20px;accent-color:var(--cyan);flex:none}
+.setting-card input[type=range]{width:min(42%,150px)}
+.setting-card input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;position:relative;flex:none;
+ width:46px;height:26px;padding:0;border:1px solid #2c6b94;border-radius:99px;
+ background:linear-gradient(140deg,#0d203a,#08162b);
+ box-shadow:inset 0 2px 6px #030914;cursor:pointer;
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.setting-card input[type=checkbox]::before{
+ content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;
+ background:linear-gradient(180deg,#b8cde5,#748aa6);box-shadow:0 1px 5px #02091499;
+ transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.setting-card input[type=checkbox]:checked{
+ border-color:#63eaff;background:linear-gradient(100deg,#087cff,#38dfff);
+ box-shadow:0 0 13px #38dfff55,inset 0 0 8px #d2fbff33;
+}
+.setting-card input[type=checkbox]:checked::before{
+ transform:translateX(20px);background:#effdff;box-shadow:0 0 9px #fff,0 0 14px #38dfff;
+}
+.setting-card input[type=checkbox]:focus-visible,
+input[type=range]:focus-visible{outline:2px solid #a66bff;outline-offset:3px}
+#audioVolume,#settingsMasterVolume,.setting-card input[type=range]{
+ appearance:none;-webkit-appearance:none;height:8px;border:0;border-radius:99px;
+ background:transparent;outline:none;cursor:pointer;touch-action:pan-y;
+}
+#audioVolume{width:145px}
+#settingsMasterVolume{width:min(42%,150px)}
+#audioVolume::-webkit-slider-runnable-track,
+#settingsMasterVolume::-webkit-slider-runnable-track,
+.setting-card input[type=range]::-webkit-slider-runnable-track{
+ height:8px;border:1px solid #286899;border-radius:99px;
+ background:linear-gradient(90deg,#087cff 0%,#38dfff var(--slider-fill,50%),#1a2e4e var(--slider-fill,50%),#1a2e4e 100%);
+ box-shadow:inset 0 0 5px #020b1b;
+}
+#audioVolume::-moz-range-track,
+#settingsMasterVolume::-moz-range-track,
+.setting-card input[type=range]::-moz-range-track{
+ height:6px;border:1px solid #286899;border-radius:99px;
+ background:linear-gradient(90deg,#087cff 0%,#38dfff var(--slider-fill,50%),#1a2e4e var(--slider-fill,50%),#1a2e4e 100%);
+ box-shadow:inset 0 0 5px #020b1b;
+}
+#audioVolume::-webkit-slider-thumb,
+#settingsMasterVolume::-webkit-slider-thumb,
+.setting-card input[type=range]::-webkit-slider-thumb{
+ appearance:none;width:18px;height:18px;margin-top:-6px;border:2px solid #e3fcff;border-radius:50%;
+ background:linear-gradient(145deg,#38dfff,#087cff);box-shadow:0 0 10px #38dfffaa;cursor:grab;
+}
+#audioVolume::-moz-range-thumb,
+#settingsMasterVolume::-moz-range-thumb,
+.setting-card input[type=range]::-moz-range-thumb{
+ width:14px;height:14px;border:2px solid #e3fcff;border-radius:50%;
+ background:linear-gradient(145deg,#38dfff,#087cff);box-shadow:0 0 10px #38dfffaa;cursor:grab;
+}
 .setting-card select{max-width:46%;padding:8px;color:white;background:#102644;border:1px solid #2876a5;border-radius:8px}
 .setting-card output{min-width:38px;color:var(--cyan);text-align:right;font-variant-numeric:tabular-nums}
 .setting-card.wide{grid-column:1/-1}
 .settings-note{margin:6px 0 14px;color:var(--muted);font-size:12px}
+.changelog-list{display:grid;gap:12px;margin:12px 0}
+.changelog-entry{border-left:3px solid var(--cyan);box-shadow:inset 10px 0 24px #087cff12}
+.changelog-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.changelog-version{color:var(--cyan);font-size:18px;font-weight:bold;letter-spacing:1px}
+.changelog-type{color:#cbb4ff;font-size:12px}
+.changelog-date{color:var(--muted);font-size:12px}
+.changelog-entry ul{padding-left:20px;margin:12px 0 4px;color:#c1d4eb;line-height:1.55}
+.changelog-entry li{margin:5px 0}
 .control-hints{position:fixed;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 12px;border:1px solid #2876a588;border-radius:9px;background:#061327d9;color:#cce8ff;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
 #mobile button{width:var(--touch-size,65px);height:var(--touch-height,60px)}
 @media(max-width:550px){.settings-grid{grid-template-columns:1fr}.setting-card{min-height:56px}.control-hints{bottom:84px;max-width:94%;white-space:normal}}
@@ -56,8 +116,8 @@
   <button class="primary" onclick="showModes()">🚀 В БОЙ</button><button onclick="openPanel('hangar')">🛸 АНГАР</button>
   <button onclick="openPanel('shop')">🛠️ МОДЕРНИЗАЦИЯ</button><button onclick="openPanel('tech')">⚛️ ТЕХНОЛОГИИ</button>
   <button onclick="openPanel('achievements')">🏆 ДОСТИЖЕНИЯ</button><button onclick="openPanel('stats')">📊 СТАТИСТИКА</button>
-  <button onclick="openPanel('settings')">⚙️ НАСТРОЙКИ</button>
- </div><div class="setting-row"><button id="audioToggle">🔊 ЗВУК: ВКЛ</button><label>Громкость <input id="audioVolume" type="range" min="0" max="100" value="35"></label></div><div id="footer">GALACTIC ASSAULT · ВЕРСИЯ 3.0</div>
+  <button onclick="openPanel('settings')">⚙️ НАСТРОЙКИ</button><button onclick="openPanel('changelog')">📜 CHANGELOG</button>
+ </div><div class="setting-row"><button id="audioToggle">🔊 ЗВУК: ВКЛ</button><label>Громкость <input id="audioVolume" type="range" min="0" max="100" value="35"></label></div><div id="footer">GALACTIC ASSAULT · ВЕРСИЯ <span id="gameVersion">3.1.0</span></div>
 </div></div>
 
 <div class="screen hidden" id="modes"><div class="panel">
@@ -179,6 +239,29 @@ const techs=[
  {id:"tech3",name:"Квантовый двигатель",desc:"+10% к скорости.",cost:600},
  {id:"tech4",name:"Переработка энергии",desc:"+20% к получаемым кредитам.",cost:800}
 ];
+const GAME_VERSION="3.1.0";
+const changelogEntries=[
+ {
+  version:GAME_VERSION,
+  label:"Большое обновление",
+  date:"29.11.2026",
+  changes:[
+   "«Выживание» завершается после десяти волн, а «Бесконечность» продолжается с растущей сложностью.",
+   "События получили отдельные эффекты и длительность: аномалия притягивает корабль, туманность заканчивается вовремя, метеоры падают сверху, а астероиды проходят через сектор.",
+   "Добавлены разные корпуса кораблей и классы врагов с усиливающимся поведением; выстрелы боссов получили паузы между атаками.",
+   "Сенсорное управление теперь перетаскивает корабль без скачка. Кредиты забега начисляются при выходе в меню, а контактный враг удаляется после столкновения.",
+   "Ракеты наносят урон по области, достижение за босса выдаётся сразу после победы, а resize подстраивает корабль и звёзды.",
+   "Добавлены раздельные настройки громкости музыки и эффектов, качества графики, движения, частиц, свечения, автострельбы и сенсорных кнопок.",
+   "Фон использует кэшируемые космические слои; добавлена иконка сайта из resources/logo.png и стилизованы переключатели и ползунки."
+  ]
+ },
+ {
+  version:"3.0.0",
+  label:"Начальная версия",
+  date:"Базовый выпуск",
+  changes:["Начальная версия перед переходом на новый формат нумерации обновлений."]
+ }
+];
 function defaultSettings(){
  return {
   audio:{music:1,shot:.48,enemyHit:.52,playerHit:.72,explosion:.42,ability:.56},
@@ -212,27 +295,50 @@ function updateMenu(){
  $("menuCredits").textContent=data.credits;
  $("panelCredits").textContent=data.credits;
  $("pilotLevel").textContent=1+Math.floor(data.totalKills/20);
+ if($("gameVersion"))$("gameVersion").textContent=GAME_VERSION;
  const soundLabel=data.soundEnabled?"🔊 ЗВУК: ВКЛ":"🔇 ЗВУК: ВЫКЛ";
  if($("audioToggle"))$("audioToggle").textContent=soundLabel;
  if($("settingsAudioToggle"))$("settingsAudioToggle").textContent=soundLabel;
- if($("audioVolume"))$("audioVolume").value=Math.round((data.volume??.35)*100);
- if($("settingsMasterVolume"))$("settingsMasterVolume").value=Math.round((data.volume??.35)*100);
+ if($("audioVolume")){
+  $("audioVolume").value=Math.round((data.volume??.35)*100);
+  updateSliderFill($("audioVolume"));
+ }
+ if($("settingsMasterVolume")){
+  $("settingsMasterVolume").value=Math.round((data.volume??.35)*100);
+  updateSliderFill($("settingsMasterVolume"));
+ }
  document.querySelectorAll("[data-difficulty]").forEach(b=>b.classList.toggle("active",b.dataset.difficulty===difficulty));
+}
+function updateSliderFill(slider){
+ const min=Number(slider.min||0);
+ const max=Number(slider.max||100);
+ const range=max-min||1;
+ const fill=Math.max(0,Math.min(100,(Number(slider.value)-min)/range*100));
+ slider.style.setProperty("--slider-fill",fill+"%");
 }
 function setDifficulty(level){difficulty=level;data.difficulty=level;save();notify("Сложность: "+({easy:"лёгкая",normal:"обычная",hard:"тяжёлая"})[level])}
 function hideAll(){["mainMenu","modes","panelScreen","pauseScreen","endScreen"].forEach(id=>$(id).classList.add("hidden"))}
 function backMenu(){hideAll();$("mainMenu").classList.remove("hidden");updateMenu();startMusic("menu")}
 function showModes(){hideAll();$("modes").classList.remove("hidden");startMusic("menu")}
-function openPanel(type){hideAll();$("panelScreen").classList.remove("hidden");$("panelTitle").textContent=({hangar:"АНГАР КОРАБЛЕЙ",shop:"МОДЕРНИЗАЦИЯ",tech:"ДЕРЕВО ТЕХНОЛОГИЙ",achievements:"ДОСТИЖЕНИЯ",stats:"СТАТИСТИКА",settings:"НАСТРОЙКИ"})[type];renderPanel(type)}
+function openPanel(type){hideAll();$("panelScreen").classList.remove("hidden");$("panelTitle").textContent=({hangar:"АНГАР КОРАБЛЕЙ",shop:"МОДЕРНИЗАЦИЯ",tech:"ДЕРЕВО ТЕХНОЛОГИЙ",achievements:"ДОСТИЖЕНИЯ",stats:"СТАТИСТИКА",settings:"НАСТРОЙКИ",changelog:"CHANGELOG"})[type];renderPanel(type)}
 function renderPanel(type){
  const c=$("panelContent");c.innerHTML="";$("panelCredits").textContent=data.credits;
  if(type==="settings"){renderSettings(c);return;}
+ if(type==="changelog"){renderChangelog(c);return;}
  if(type==="hangar")ships.forEach((s,i)=>{const owned=data.ships.includes(i),selected=data.selectedShip===i;c.innerHTML+=`<div class="card ${selected?"selected":""}"><h3>${s.icon} ${s.name}</h3><p>${s.desc}</p><p>Способность: ${["Рывок — быстрое уклонение","Фазовый скачок — долгая неуязвимость","Щит титана — лечение и защита","Удар разрушителя — урон рядом","Импульс Новы — очистка снарядов"][i]}</p><p>Корпус: ${s.hp} · Скорость: ${s.speed} · Урон: ${s.damage}</p><button ${selected?"disabled":""} onclick="selectShip(${i})">${selected?"ВЫБРАН":owned?"ВЫБРАТЬ":"КУПИТЬ · "+s.cost+" ◈"}</button></div>`});
  if(type==="shop"){upgradeInfo.forEach(u=>{let lv=data.upgrades[u.id],price=Math.floor(u.base*Math.pow(1.65,lv));c.innerHTML+=`<div class="card"><h3>🛠️ ${u.name}</h3><p>${u.desc}</p><p>Уровень: ${lv}/${u.max}</p><button ${lv>=u.max?"disabled":""} onclick="buyUpgrade('${u.id}')">${lv>=u.max?"МАКСИМУМ":"УЛУЧШИТЬ · "+price+" ◈"}</button></div>`});
  weapons.forEach((w,i)=>{let owned=data.weapons.includes(i),selected=data.selectedWeapon===i;c.innerHTML+=`<div class="card"><h3>${w.icon} ${w.name}</h3><p>${w.desc}</p><p>Урон: ${w.damage} · Интервал: ${w.rate}</p><button ${selected?"disabled":""} onclick="selectWeapon(${i})">${selected?"ВЫБРАНО":owned?"ВЫБРАТЬ":"КУПИТЬ · "+w.cost+" ◈"}</button></div>`})}
  if(type==="tech")techs.forEach(t=>{let owned=data.tech.includes(t.id);c.innerHTML+=`<div class="card"><h3>⚛️ ${t.name}</h3><p>${t.desc}</p><button ${owned?"disabled":""} onclick="buyTech('${t.id}')">${owned?"ИЗУЧЕНО":"ИССЛЕДОВАТЬ · "+t.cost+" ◈"}</button></div>`});
  if(type==="achievements"){const list=[["first","Первый контакт","Уничтожь первого врага."],["ten","Ас пилотирования","Уничтожь 10 врагов."],["hundred","Ветеран","Уничтожь 100 врагов."],["boss","Гроза гигантов","Победи босса."],["rich","Космический магнат","Заработай 1000 кредитов."],["campaign","Герой кампании","Заверши кампанию."],["survive","Выживший","Достигни 10-й волны."]];list.forEach(a=>{let done=data.achievements.includes(a[0]);c.innerHTML+=`<div class="card"><h3>${done?"🏆":"🔒"} ${a[1]}</h3><p>${a[2]}</p><p>${done?"ВЫПОЛНЕНО":"НЕ ВЫПОЛНЕНО"}</p></div>`})}
  if(type==="stats")c.innerHTML=`<div class="card"><h3>🏅 Таблица рекордов</h3><p>${(data.records||[]).slice(0,10).map((r,i)=>`${i+1}. ${r.score} оч. · ${r.modeName}`).join("<br>")||"Пока нет результатов"}</p></div><div class="grid"><div class="card"><h3>${data.totalKills}</h3><p>Уничтожено врагов</p></div><div class="card"><h3>${data.best}</h3><p>Лучший счёт</p></div><div class="card"><h3>${data.totalGames}</h3><p>Сыграно миссий</p></div><div class="card"><h3>${data.totalCredits}</h3><p>Всего заработано кредитов</p></div><div class="card"><h3>${data.missions}</h3><p>Пройдено кампаний</p></div></div><button class="danger" onclick="resetSave()">СБРОСИТЬ СОХРАНЕНИЕ</button>`;
+}
+
+function renderChangelog(content){
+ const entries=changelogEntries.map(entry=>{
+  const changes=entry.changes.map(change=>"<li>"+change+"</li>").join("");
+  return '<article class="card changelog-entry"><div class="changelog-header"><span class="changelog-version">v'+entry.version+'</span><span class="changelog-type">'+entry.label+'</span><span class="changelog-date">'+entry.date+'</span></div><ul>'+changes+'</ul></article>';
+ }).join("");
+ content.innerHTML='<p class="settings-note">Большое обновление: +0.1.0 · небольшое обновление: +0.0.1. Здесь перечислены изменения каждой версии.</p><div class="changelog-list">'+entries+'</div>';
 }
 
 const settingsRows=[
@@ -283,6 +389,7 @@ function renderSettings(content){
  html+='</div></section>';
  html+='<button class="danger" id="resetSettingsButton">ВЕРНУТЬ НАСТРОЙКИ ПО УМОЛЧАНИЮ</button>';
  content.innerHTML=html;
+ content.querySelectorAll('input[type="range"]').forEach(updateSliderFill);
  $("settingsAudioToggle").onclick=()=>setAudio(!audio.enabled);
  $("settingsMasterVolume").addEventListener("input",event=>setAudioVolume(Number(event.target.value)/100));
  $("resetSettingsButton").onclick=resetSettings;
@@ -297,6 +404,7 @@ function handleSettingInput(event){
   value=Number(value)/100;
   const output=inputElement.parentElement.querySelector("output");
   if(output)output.textContent=Math.round(value*100)+"%";
+  updateSliderFill(inputElement);
  }
  setSetting(group,key,value);
 }
