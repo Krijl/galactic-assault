@@ -10,17 +10,18 @@
 <style>
 :root{--bg:#050816;--panel:#101b32;--cyan:#38dfff;--blue:#167cff;--purple:#a66bff;--red:#ff527c;--gold:#ffd166;--muted:#91a9c8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;overflow:hidden}button{cursor:pointer;font:inherit;color:white;background:#142b4a;border:1px solid #2876a5;padding:11px 15px;border-radius:9px;transition:.15s}button:hover{background:#1d4772;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(90deg,#087cff,#00cfff);border:0;font-weight:bold}.danger{border-color:#a83d61;background:#482037}
-#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.screen{position:fixed;inset:0;z-index:3;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#142d50eF,#050816f7 75%);display:flex;align-items:center;justify-content:center;padding:18px}.hidden{display:none!important}.panel{width:min(900px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#142541f5,#091326f5);border:1px solid #2877a9;border-radius:18px;padding:24px;box-shadow:0 0 55px #007dff24}h1{font-size:clamp(32px,7vw,58px);margin:0;color:var(--cyan);text-shadow:0 0 25px #00bfff66;letter-spacing:3px}h2{color:var(--cyan);margin:0}h3{margin:8px 0}p{color:#b4c8e4;line-height:1.45}.sub{color:var(--muted);font-size:13px}.logo{text-align:center;margin-bottom:20px}.logo p{letter-spacing:4px;color:#9ab7d9;font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.currency{color:var(--gold);font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}.card{background:#0b1930;border:1px solid #294666;border-radius:12px;padding:15px}.card p{font-size:13px;margin:8px 0}.card button{width:100%;margin-top:9px}.card.selected{border-color:var(--cyan);box-shadow:0 0 15px #00cfff33}.menu-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.menu-buttons button{padding:15px}#footer{text-align:center;color:#7088a7;font-size:11px;margin-top:15px}
-#hud{position:fixed;z-index:2;top:12px;left:14px;right:14px;display:none;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 0 10px #00cfff}.hudbox{background:#061327c9;border:1px solid #2b6287;padding:9px 12px;border-radius:9px;font-weight:bold}.hudbox button,#hud button{pointer-events:auto}#bossbar{position:fixed;z-index:2;top:82px;left:20%;width:60%;display:none;text-align:center}.bar{height:12px;background:#341629;border:1px solid #9e4b69;border-radius:10px;overflow:hidden}.bar>div{height:100%;width:100%;background:linear-gradient(90deg,#ff315e,#ff9b65)}#bossName{font-size:12px;letter-spacing:2px;margin-bottom:5px}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:auto}.screen{position:fixed;inset:0;z-index:3;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#142d50eF,#050816f7 75%);display:flex;align-items:center;justify-content:center;padding:18px}.hidden{display:none!important}.panel{width:min(900px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#142541f5,#091326f5);border:1px solid #2877a9;border-radius:18px;padding:24px;box-shadow:0 0 55px #007dff24}h1{font-size:clamp(32px,7vw,58px);margin:0;color:var(--cyan);text-shadow:0 0 25px #00bfff66;letter-spacing:3px}h2{color:var(--cyan);margin:0}h3{margin:8px 0}p{color:#b4c8e4;line-height:1.45}.sub{color:var(--muted);font-size:13px}.logo{text-align:center;margin-bottom:20px}.logo p{letter-spacing:4px;color:#9ab7d9;font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.currency{color:var(--gold);font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}.card{background:#0b1930;border:1px solid #294666;border-radius:12px;padding:15px}.card p{font-size:13px;margin:8px 0}.card button{width:100%;margin-top:9px}.card.selected{border-color:var(--cyan);box-shadow:0 0 15px #00cfff33}.menu-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.menu-buttons button{padding:15px}#footer{text-align:center;color:#7088a7;font-size:11px;margin-top:15px}
+#hud{position:fixed;z-index:2;top:12px;left:14px;right:14px;display:none;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 0 10px #00cfff}.hudbox{background:#061327c9;border:1px solid #2b6287;padding:9px 12px;border-radius:9px;font-weight:bold}.hudbox button,#hud button{pointer-events:auto}#bossbar{position:fixed;z-index:2;top:82px;left:20%;width:60%;display:none;text-align:center}.bar{height:12px;background:#341629;border:1px solid #9e4b69;border-radius:10px;overflow:hidden}.bar>div{height:100%;width:100%;background:linear-gradient(90deg,#ff315e,#ff9b65)}#bossName{font-size:12px;letter-spacing:2px;margin-bottom:5px}#sectorBadge{font-size:11px;letter-spacing:.6px}
+@media(max-width:800px){.hudMission{top:146px;right:10px;width:min(220px,34vw);font-size:11px}}
 #toast{position:fixed;z-index:8;bottom:28px;left:50%;transform:translateX(-50%);background:#102b49;border:1px solid var(--cyan);border-radius:10px;padding:12px 18px;opacity:0;transition:.25s;pointer-events:none;text-align:center;max-width:90%}#toast.show{opacity:1}
-#mobile{position:fixed;z-index:2;bottom:15px;left:15px;right:15px;display:none;justify-content:space-between;pointer-events:none}#mobile button{pointer-events:auto;background:#123b5bbb;font-size:20px;width:65px;height:60px}#mobile button.active{background:#087cff}
 @media(max-width:550px){.panel{padding:16px}.menu-buttons{grid-template-columns:1fr 1fr}#hud{font-size:12px}.hudbox{padding:7px}.hudbox button{padding:8px}}.setting-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:13px}.setting-row input{accent-color:#38dfff}
 .setting-row label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #2876a5;border-radius:10px;background:#0b1930;color:#b4c8e4;box-shadow:inset 0 0 14px #007dff12}
 #audioVolume{appearance:none;width:145px;height:8px;border:1px solid #2876a5;border-radius:99px;background:linear-gradient(90deg,#087cff,#38dfff 65%,#a66bff);outline:none}
 #audioVolume::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border:2px solid #d7faff;border-radius:50%;background:#087cff;box-shadow:0 0 12px #38dfff99;cursor:pointer}
 #audioVolume::-moz-range-thumb{width:15px;height:15px;border:2px solid #d7faff;border-radius:50%;background:#087cff;box-shadow:0 0 12px #38dfff99;cursor:pointer}
-.difficulty button.active{border-color:var(--cyan);background:#075b82}.hudMission{position:fixed;z-index:2;top:92px;left:50%;transform:translateX(-50%);padding:7px 12px;background:#061327d9;border:1px solid #2876a5;border-radius:8px;font-size:12px;text-align:center}#abilityBtn{min-width:85px}
+.difficulty button.active{border-color:var(--cyan);background:#075b82}.hudMission{position:fixed;z-index:2;top:50%;right:16px;left:auto;transform:translateY(-50%);width:min(255px,24vw);padding:11px 13px;background:#061327e8;border:1px solid #2876a5;border-radius:10px;font-size:12px;line-height:1.5;text-align:left;box-shadow:0 0 22px #007dff20}#abilityBtn{min-width:85px}
 
+#mainMenu{isolation:isolate;background:radial-gradient(ellipse at 50% 12%,#162c52ed,#050816f5 74%)}#mainMenu::before{content:"";position:fixed;z-index:0;inset:-18%;pointer-events:none;background:radial-gradient(ellipse at 22% 36%,#0755a74f 0,transparent 38%),radial-gradient(ellipse at 75% 55%,#702ba344 0,transparent 40%),radial-gradient(ellipse at 52% 92%,#00b9d52c 0,transparent 35%);filter:blur(22px);animation:menuNebulaDrift 26s ease-in-out infinite alternate}#mainMenu>.panel{position:relative;z-index:1;background:linear-gradient(145deg,#142541df,#091326e8);backdrop-filter:blur(8px)}@keyframes menuNebulaDrift{from{transform:translate3d(-1.5%,1%,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}@media(prefers-reduced-motion:reduce){#mainMenu::before{animation:none}}
 .settings-section{margin:18px 0}.settings-section h3{color:var(--cyan);font-size:16px;margin:0 0 10px}
 .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}
 .setting-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:12px 14px;background:#0b1930;border:1px solid #294666;border-radius:11px;color:#d9eaff}
@@ -91,9 +92,7 @@ input[type=range]:focus-visible{outline:2px solid #a66bff;outline-offset:3px}
 .changelog-date{color:var(--muted);font-size:12px}
 .changelog-entry ul{padding-left:20px;margin:12px 0 4px;color:#c1d4eb;line-height:1.55}
 .changelog-entry li{margin:5px 0}
-.control-hints{position:fixed;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 12px;border:1px solid #2876a588;border-radius:9px;background:#061327d9;color:#cce8ff;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
-#mobile button{width:var(--touch-size,65px);height:var(--touch-height,60px)}
-@media(max-width:550px){.settings-grid{grid-template-columns:1fr}.setting-card{min-height:56px}.control-hints{bottom:84px;max-width:94%;white-space:normal}}
+@media(max-width:550px){.settings-grid{grid-template-columns:1fr}.setting-card{min-height:56px}}
 
 .run-choice-card{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
 .run-choice-card h3{color:var(--cyan)}
@@ -102,19 +101,21 @@ input[type=range]:focus-visible{outline:2px solid #a66bff;outline-offset:3px}
 .codex-card{min-height:150px}
 #bossbar.warning .bar{box-shadow:0 0 18px #ff527c;animation:bossWarning .45s ease-in-out infinite alternate}
 @keyframes bossWarning{from{opacity:.7}to{opacity:1}}
+#upgradeChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:750px){#upgradeChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#upgradeChoices{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
  <div class="hudbox">СЧЁТ: <span id="score">0</span><br><span style="color:var(--gold)">КРЕДИТЫ: <span id="runCredits">0</span></span></div>
- <div class="hudbox" style="text-align:center">ВОЛНА <span id="wave">1</span><br>КОРПУС <span id="hp">100</span>%</div>
+  <div class="hudbox" style="text-align:center">ВОЛНА <span id="wave">1</span> · ВРАГИ <span id="waveProgress">0/12</span><br>КОРПУС <span id="hp">100</span>%</div>
+  <div class="hudbox" id="sectorBadge">СЕКТОР: ЯДРО ГАЛАКТИКИ</div>
  <button id="abilityBtn" onclick="activateAbility()">⚡</button><button id="pauseBtn">Ⅱ</button>
 </div>
 <div id="missionHud" class="hudMission hidden"></div>
-<div id="controlHints" class="control-hints hidden">WASD / стрелки — движение · Пробел — огонь · E — способность · На телефоне веди пальцем</div>
 <div id="bossbar"><div id="bossName">ФЛАГМАН ПРОТИВНИКА</div><div class="bar"><div id="bossHealth"></div></div></div>
-<div id="mobile"><button id="leftBtn">◀</button><button id="fireBtn">✦</button><button id="rightBtn">▶</button><button id="mobileAbilityBtn">⚡</button></div>
 <div id="toast"></div>
 
 <div class="screen" id="mainMenu"><div class="panel">
@@ -127,33 +128,35 @@ input[type=range]:focus-visible{outline:2px solid #a66bff;outline-offset:3px}
   <button onclick="openPanel('daily')">📅 ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</button>
   <button onclick="openPanel('codex')">📖 СПРАВОЧНИК ВРАГОВ</button>
   <button onclick="openPanel('challenges')">⚔️ ИСПЫТАНИЯ</button>
+  <button onclick="openPanel('controls')">⌨️ УПРАВЛЕНИЕ</button>
   <button onclick="openPanel('settings')">⚙️ НАСТРОЙКИ</button><button onclick="openPanel('changelog')">📜 CHANGELOG</button>
- </div><div class="setting-row"><button id="audioToggle">🔊 ЗВУК: ВКЛ</button><label>Громкость <input id="audioVolume" type="range" min="0" max="100" value="35"></label></div><div id="footer">GALACTIC ASSAULT · ВЕРСИЯ <span id="gameVersion">3.1.0</span></div>
+ </div><div class="setting-row"><button id="audioToggle">🔊 ЗВУК: ВКЛ</button><label>Громкость <input id="audioVolume" type="range" min="0" max="100" value="35"></label></div><div id="footer">GALACTIC ASSAULT · ВЕРСИЯ <span id="gameVersion">3.4.0</span></div>
 </div></div>
 
 <div class="screen hidden" id="modes"><div class="panel">
  <div class="topline"><h2>ВЫБОР РЕЖИМА</h2><button onclick="backMenu()">← НАЗАД</button></div>
  <div class="setting-row difficulty"><span>СЛОЖНОСТЬ:</span><button data-difficulty="easy">ЛЁГКАЯ</button><button data-difficulty="normal">НОРМАЛЬНАЯ</button><button data-difficulty="hard">ТЯЖЁЛАЯ</button></div>
  <div class="grid">
-  <div class="card"><h3>♾️ Выживание</h3><p>Выживи в десяти волнах с растущей сложностью и финальным штурмом.</p><button onclick="startGame('survival')">ВЫБРАТЬ</button></div>
+  <div class="card"><h3>🛡️ Выживание</h3><p>Одержи победу в десяти волнах и переживи заключительный штурм.</p><button onclick="startGame('survival')">ВЫБРАТЬ</button></div>
   <div class="card"><h3>📖 Кампания</h3><p>Пройди пять этапов и одолей финального босса.</p><button onclick="startGame('campaign')">ВЫБРАТЬ</button></div>
-  <div class="card"><h3>💀 Босс-раш</h3><p>Победи пять могущественных боссов подряд.</p><button onclick="startGame('boss')">ВЫБРАТЬ</button></div>
-  <div class="card"><h3>🌌 Бесконечность</h3><p>Бесконечный режим: волны и сложность растут без ограничения.</p><button onclick="startGame('endless')">ВЫБРАТЬ</button></div>
+  <div class="card"><h3>💀 Босс-раш</h3><p>Победи 20 уникальных боссов подряд. Каждый использует собственную особую атаку.</p><button onclick="startGame('boss')">ВЫБРАТЬ</button></div>
+  <div class="card"><h3>🌌 Бесконечность</h3><p>Бесконечный марафон без финала: каждая волна становится быстрее, крепче и опаснее.</p><button onclick="startGame('endless')">ВЫБРАТЬ</button></div>
   <div class="card"><h3>⏱️ На время</h3><p>Набери максимум очков за 90 секунд.</p><button onclick="startGame('time')">ВЫБРАТЬ</button></div>
   <div class="card"><h3>⚔️ Испытания</h3><p>Особые правила, цели и отдельные рекорды.</p><button onclick="openPanel('challenges')">ВЫБРАТЬ</button></div>
  </div>
 </div></div>
 
 <div class="screen hidden" id="panelScreen"><div class="panel">
- <div class="topline"><h2 id="panelTitle">АНГАР</h2><button onclick="backMenu()">← НАЗАД</button></div>
+ <div class="topline"><h2 id="panelTitle">АНГАР</h2><button onclick="closePanel()">← НАЗАД</button></div>
  <div class="topline"><span class="currency">◈ <span id="panelCredits">0</span> КРЕДИТОВ</span></div><div id="panelContent"></div>
 </div></div>
-<div class="screen hidden" id="upgradeScreen"><div class="panel" style="max-width:820px"><h2 id="upgradeTitle">НОВАЯ ВОЛНА</h2><p>Выбери улучшение для этого забега.</p><div class="grid" id="upgradeChoices"></div></div></div>
+<div class="screen hidden" id="upgradeScreen"><div class="panel" style="max-width:1020px"><h2 id="upgradeTitle">НОВАЯ ВОЛНА</h2><p id="upgradeSubtitle">Уничтожь нужное количество врагов, чтобы завершить волну. Выбери одно из 6 улучшений.</p><div class="grid" id="upgradeChoices"></div></div></div>
 <div class="screen hidden" id="routeScreen"><div class="panel" style="max-width:820px"><h2 id="routeTitle">ВЫБЕРИ МАРШРУТ</h2><p>Следующий сектор изменит ход боя.</p><div class="grid" id="routeChoices"></div></div></div>
 <div class="screen hidden" id="pauseScreen"><div class="panel" style="max-width:420px;text-align:center">
- <h1>ПАУЗА</h1><p>Миссия временно приостановлена.</p><button class="primary" onclick="resumeGame()">ПРОДОЛЖИТЬ</button> <button onclick="quitGame()">В МЕНЮ</button>
+ <h1>ПАУЗА</h1><p>Миссия временно приостановлена.</p><button class="primary" onclick="resumeGame()">ПРОДОЛЖИТЬ</button> <button onclick="openPauseSettings()">⚙️ НАСТРОЙКИ</button> <button onclick="quitGame()">В МЕНЮ</button>
 </div></div>
-<div class="screen hidden" id="endScreen"><div class="panel" style="max-width:480px;text-align:center">
+ <div class="screen hidden" id="resetConfirm"><div class="panel" style="max-width:540px;text-align:center"><h2 id="resetWarningTitle">ПОДТВЕРЖДЕНИЕ СБРОСА</h2><p id="resetWarningText"></p><div class="setting-row"><button class="danger" id="resetYes">Да</button><button id="resetNo">Нет</button></div></div></div>
+ <div class="screen hidden" id="endScreen"><div class="panel" style="max-width:480px;text-align:center">
  <h1 id="endTitle">МИССИЯ ЗАВЕРШЕНА</h1><p id="endMessage"></p><h2>Счёт: <span id="endScore">0</span></h2><p>Заработано кредитов: <span id="earned">0</span></p>
  <button class="primary" onclick="backMenu()">ПРОДОЛЖИТЬ</button> <button onclick="startGame(currentMode,currentChallenge&&currentChallenge.id)">ЗАНОВО</button>
 </div></div>
@@ -166,6 +169,12 @@ const backgroundContext=backgroundLayer.getContext("2d");
 const nebulaLayer=document.createElement("canvas");
 const nebulaContext=nebulaLayer.getContext("2d");
 let W=innerWidth,H=innerHeight,DPR=1;
+const sectorPalettes={
+ core:{base:["#070b22","#101334","#030712"],center:"#18345a55",clouds:["#147aff20","#a34dff1c","#0cd5ff12"]},
+ nebula:{base:["#100d2c","#21174a","#070815"],center:"#7455c455",clouds:["#5c43ff32","#bb45d52b","#19a8ff20"]},
+ grave:{base:["#1a1013","#38221d","#090a12"],center:"#ba633944",clouds:["#ff85262c","#b2444c27","#f6c04e19"]},
+ rift:{base:["#061a1e","#0a3437","#030a11"],center:"#15ad9c40",clouds:["#00c9a52b","#49dbff20","#9dff6b19"]}
+};
 function resize(){
  const oldW=W,oldH=H;
  DPR=Math.min(devicePixelRatio||1,2);
@@ -197,14 +206,15 @@ function rebuildBackground(){
  backgroundLayer.width=Math.max(1,Math.ceil(W*backScale));
  backgroundLayer.height=Math.max(1,Math.ceil(H*backScale));
  backgroundContext.setTransform(backScale,0,0,backScale,0,0);
- const base=backgroundContext.createLinearGradient(0,0,W,H);
- base.addColorStop(0,"#070b22");
- base.addColorStop(.48,"#101334");
- base.addColorStop(1,"#030712");
+  const palette=sectorPalettes[sectorTheme]||sectorPalettes.core;
+  const base=backgroundContext.createLinearGradient(0,0,W,H);
+  base.addColorStop(0,palette.base[0]);
+  base.addColorStop(.48,palette.base[1]);
+  base.addColorStop(1,palette.base[2]);
  backgroundContext.fillStyle=base;
  backgroundContext.fillRect(0,0,W,H);
  const center=backgroundContext.createRadialGradient(W*.5,H*.45,5,W*.5,H*.45,H*.75);
- center.addColorStop(0,"#18345a55");
+  center.addColorStop(0,palette.center);
  center.addColorStop(1,"#05081600");
  backgroundContext.fillStyle=center;
  backgroundContext.fillRect(0,0,W,H);
@@ -215,9 +225,9 @@ function rebuildBackground(){
  nebulaContext.setTransform(hazeScale,0,0,hazeScale,0,0);
  nebulaContext.clearRect(0,0,W,H);
  const clouds=[
-  {x:W*.18,y:H*.32,r:Math.max(W,H)*.38,color:"#147aff20"},
-  {x:W*.76,y:H*.56,r:Math.max(W,H)*.43,color:"#a34dff1c"},
-  {x:W*.48,y:H*.92,r:Math.max(W,H)*.36,color:"#0cd5ff12"}
+   {x:W*.18,y:H*.32,r:Math.max(W,H)*.38,color:palette.clouds[0]},
+   {x:W*.76,y:H*.56,r:Math.max(W,H)*.43,color:palette.clouds[1]},
+   {x:W*.48,y:H*.92,r:Math.max(W,H)*.36,color:palette.clouds[2]}
  ];
  for(const cloud of clouds){
   const glow=nebulaContext.createRadialGradient(cloud.x,cloud.y,0,cloud.x,cloud.y,cloud.r);
@@ -253,10 +263,23 @@ const techs=[
  {id:"tech3",name:"Квантовый двигатель",desc:"+10% к скорости.",cost:600},
  {id:"tech4",name:"Переработка энергии",desc:"+20% к получаемым кредитам.",cost:800}
 ];
-const GAME_VERSION="3.2.0";
+const GAME_VERSION="3.4.0";
 const changelogEntries=[
+  {
+   version:GAME_VERSION,
+   label:"Большое обновление",
+   date:"29.11.2026",
+   changes:[
+    "Для статистики теперь обязателен ник; подключённая онлайн-база проверяет его занятость и не принимает дубли.",
+    "В таблицу рекордов добавлено число пройденных волн; забег без подтверждённого ника не создаёт запись.",
+    "Из паузы можно открыть настройки и вернуться обратно в паузу.",
+    "Следующая волна начинается только после цели по врагам и зачистки оставшихся противников.",
+    "В межволновом выборе показываются 6 улучшений: 50 повторяемых, 10 одноразовых и 30 с лимитом применений.",
+    "Некоторые улучшения добавляют снаряды, но их общее количество ограничено, чтобы залп не становился чрезмерным."
+   ]
+  },
  {
-  version:GAME_VERSION,
+  version:"3.2.0",
   label:"Большое обновление",
   date:"29.11.2026",
   changes:[
@@ -292,10 +315,10 @@ function defaultSettings(){
  return {
   audio:{music:1,shot:.48,enemyHit:.52,playerHit:.72,explosion:.42,ability:.56},
   graphics:{quality:"high",stars:true,nebula:true,glow:true,particles:true,screenShake:true,reducedMotion:false,hitFlash:true,damageNumbers:true},
-  gameplay:{autoFire:false,controlHints:true,touchSize:"normal"}
+  gameplay:{autoFire:false}
  };
 }
-function defaultData(){return {credits:0,selectedShip:0,selectedWeapon:0,ships:[0],weapons:[0],upgrades:{damage:0,armor:0,speed:0,shield:0},tech:[],achievements:[],best:0,totalKills:0,totalGames:0,totalCredits:0,missions:0,daily:null,records:[],difficulty:"normal",soundEnabled:true,volume:.35,settings:defaultSettings()}}
+function defaultData(){return {credits:0,selectedShip:0,selectedWeapon:0,ships:[0],weapons:[0],upgrades:{damage:0,armor:0,speed:0,shield:0},tech:[],achievements:[],best:0,totalKills:0,totalGames:0,totalCredits:0,missions:0,daily:null,records:[],nickname:"",nicknameConfirmed:false,nicknameReservations:[],firstPlayedAt:Date.now(),totalPlayMs:0,totalBattleMs:0,difficulty:"normal",soundEnabled:true,volume:.35,settings:defaultSettings()}}
 function loadData(){
  try{
   const d=JSON.parse(localStorage.getItem("galacticSave")||"{}");
@@ -304,6 +327,12 @@ function loadData(){
   return {
    ...defaults,
    ...d,
+   nickname:typeof d.nickname==="string"?d.nickname:"",
+   nicknameConfirmed:typeof d.nicknameConfirmed==="boolean"?d.nicknameConfirmed:(typeof d.nickname==="string"&&d.nickname.trim().length>0&&d.nickname.trim()!=="Пилот"),
+   nicknameReservations:Array.isArray(d.nicknameReservations)?d.nicknameReservations:[],
+   firstPlayedAt:Number.isFinite(d.firstPlayedAt)?d.firstPlayedAt:Date.now(),
+   totalPlayMs:Number.isFinite(d.totalPlayMs)?d.totalPlayMs:0,
+   totalBattleMs:Number.isFinite(d.totalBattleMs)?d.totalBattleMs:0,
    records:Array.isArray(d.records)?d.records:[],
    upgrades:{...defaults.upgrades,...d.upgrades},
    settings:{
@@ -343,13 +372,21 @@ function updateSliderFill(slider){
  slider.style.setProperty("--slider-fill",fill+"%");
 }
 function setDifficulty(level){difficulty=level;data.difficulty=level;save();notify("Сложность: "+({easy:"лёгкая",normal:"обычная",hard:"тяжёлая"})[level])}
-function hideAll(){["mainMenu","modes","panelScreen","upgradeScreen","routeScreen","pauseScreen","endScreen"].forEach(id=>$(id).classList.add("hidden"))}
+function hideAll(){["mainMenu","modes","panelScreen","upgradeScreen","routeScreen","pauseScreen","resetConfirm","endScreen"].forEach(id=>$(id).classList.add("hidden"))}
 function backMenu(){hideAll();$("mainMenu").classList.remove("hidden");updateMenu();startMusic("menu")}
 function showModes(){hideAll();$("modes").classList.remove("hidden");startMusic("menu")}
-function openPanel(type){hideAll();$("panelScreen").classList.remove("hidden");$("panelTitle").textContent=({hangar:"АНГАР КОРАБЛЕЙ",shop:"МОДЕРНИЗАЦИЯ",tech:"ДЕРЕВО ТЕХНОЛОГИЙ",achievements:"ДОСТИЖЕНИЯ",stats:"СТАТИСТИКА",daily:"ЕЖЕДНЕВНЫЕ ЗАДАНИЯ",codex:"СПРАВОЧНИК ВРАГОВ",challenges:"ИСПЫТАНИЯ",settings:"НАСТРОЙКИ",changelog:"CHANGELOG"})[type];renderPanel(type)}
+let pauseSettingsReturn=false;
+function closePanel(){if(pauseSettingsReturn){pauseSettingsReturn=false;hideAll();$("pauseScreen").classList.remove("hidden");return;}backMenu()}
+function openPauseSettings(){pauseSettingsReturn=true;openPanel("settings")}
+function openPanel(type){hideAll();$("panelScreen").classList.remove("hidden");$("panelTitle").textContent=({hangar:"АНГАР КОРАБЛЕЙ",shop:"МОДЕРНИЗАЦИЯ",tech:"ДЕРЕВО ТЕХНОЛОГИЙ",achievements:"ДОСТИЖЕНИЯ",stats:"СТАТИСТИКА",daily:"ЕЖЕДНЕВНЫЕ ЗАДАНИЯ",codex:"СПРАВОЧНИК ВРАГОВ",challenges:"ИСПЫТАНИЯ",settings:"НАСТРОЙКИ",controls:"УПРАВЛЕНИЕ",changelog:"CHANGELOG"})[type];renderPanel(type)}
+function renderControls(content){
+ content.innerHTML='<div class="card"><h3>⌨️ Клавиатура</h3><p><b>W A S D</b> или <b>стрелки</b> — двигать корабль.</p><p><b>Пробел</b> — стрелять, пока клавиша зажата.</p><p><b>E</b> — активировать особую способность выбранного корабля.</p><p><b>Esc</b> — поставить игру на паузу или продолжить.</p></div><div class="card"><h3>🖱️ Мышь</h3><p>Двигай мышь по игровому полю — корабль плавно последует за курсором.</p><p>Зажми левую кнопку мыши, чтобы вести огонь. Нажми кнопку ⚡ в верхней панели, чтобы использовать способность.</p></div><div class="card"><h3>⚙️ Автоматическая стрельба</h3><p>Включи автострельбу в настройках, чтобы не удерживать клавишу или кнопку огня.</p></div>';
+}
 function renderPanel(type){
- const c=$("panelContent");c.innerHTML="";$("panelCredits").textContent=data.credits;
+  const c=$("panelContent");c.innerHTML="";$("panelCredits").textContent=data.credits;
  if(type==="settings"){renderSettings(c);return;}
+  if(type==="controls"){renderControls(c);return;}
+  if(type==="stats"){renderStats(c);return;}
  if(type==="changelog"){renderChangelog(c);return;}
  if(type==="daily"){renderDailyTasks(c);return;}
  if(type==="codex"){renderEnemyCodex(c);return;}
@@ -359,10 +396,120 @@ function renderPanel(type){
  weapons.forEach((w,i)=>{let owned=data.weapons.includes(i),selected=data.selectedWeapon===i;c.innerHTML+=`<div class="card"><h3>${w.icon} ${w.name}</h3><p>${w.desc}</p><p>Урон: ${w.damage} · Интервал: ${w.rate}</p><button ${selected?"disabled":""} onclick="selectWeapon(${i})">${selected?"ВЫБРАНО":owned?"ВЫБРАТЬ":"КУПИТЬ · "+w.cost+" ◈"}</button></div>`})}
  if(type==="tech")techs.forEach(t=>{let owned=data.tech.includes(t.id);c.innerHTML+=`<div class="card"><h3>⚛️ ${t.name}</h3><p>${t.desc}</p><button ${owned?"disabled":""} onclick="buyTech('${t.id}')">${owned?"ИЗУЧЕНО":"ИССЛЕДОВАТЬ · "+t.cost+" ◈"}</button></div>`});
  if(type==="achievements"){const list=[["first","Первый контакт","Уничтожь первого врага."],["ten","Ас пилотирования","Уничтожь 10 врагов."],["hundred","Ветеран","Уничтожь 100 врагов."],["boss","Гроза гигантов","Победи босса."],["rich","Космический магнат","Заработай 1000 кредитов."],["campaign","Герой кампании","Заверши кампанию."],["survive","Выживший","Достигни 10-й волны."]];list.forEach(a=>{let done=data.achievements.includes(a[0]);c.innerHTML+=`<div class="card"><h3>${done?"🏆":"🔒"} ${a[1]}</h3><p>${a[2]}</p><p>${done?"ВЫПОЛНЕНО":"НЕ ВЫПОЛНЕНО"}</p></div>`})}
- if(type==="stats")c.innerHTML=`<div class="card"><h3>🏅 Таблица рекордов</h3><p>${(data.records||[]).slice(0,10).map((r,i)=>`${i+1}. ${r.score} оч. · ${r.modeName}${r.challengeName?" · "+r.challengeName:""}`).join("<br>")||"Пока нет результатов"}</p></div><div class="grid"><div class="card"><h3>${data.totalKills}</h3><p>Уничтожено врагов</p></div><div class="card"><h3>${data.best}</h3><p>Лучший счёт</p></div><div class="card"><h3>${data.totalGames}</h3><p>Сыграно миссий</p></div><div class="card"><h3>${data.totalCredits}</h3><p>Всего заработано кредитов</p></div><div class="card"><h3>${data.missions}</h3><p>Пройдено кампаний</p></div></div><button class="danger" onclick="resetSave()">СБРОСИТЬ СОХРАНЕНИЕ</button>`;
 }
 
 
+const gameModeNames={survival:"Выживание",endless:"Бесконечность",campaign:"Кампания",boss:"Босс-раш",time:"На время",challenge:"Испытание"};
+function formatDuration(milliseconds){
+ const totalSeconds=Math.max(0,Math.floor((milliseconds||0)/1000));
+ const days=Math.floor(totalSeconds/86400);
+ const hours=Math.floor((totalSeconds%86400)/3600);
+ const minutes=Math.floor((totalSeconds%3600)/60);
+ if(days>0)return days+" д. "+hours+" ч.";
+ if(hours>0)return hours+" ч. "+minutes+" мин.";
+ return minutes+" мин.";
+}
+function getRecordMode(record){
+ if(record.mode&&gameModeNames[record.mode])return record.mode;
+ for(const [key,label] of Object.entries(gameModeNames))if(record.modeName===label)return key;
+ return "challenge";
+}
+function renderStats(content){
+ if(!data.nicknameConfirmed){
+  content.innerHTML='<div class="card"><h3>Введите ник пилота</h3><p>Ник обязателен для статистики и сохранения результата забега. Он будет виден в таблице рекордов.</p><label class="setting-card"><span>Ник (1–20 символов)</span><input id="pilotNickname" type="text" minlength="1" maxlength="20" autocomplete="nickname" required placeholder="Например, MrKrijl"></label><button class="primary" id="saveNickname">ПРОВЕРИТЬ И СОХРАНИТЬ НИК</button><p id="nicknameStatus" class="settings-note" role="status">Сначала проверь уникальность ника.</p></div>';
+  $("pilotNickname").value=data.nickname||"";
+  $("saveNickname").onclick=savePilotNickname;
+  $("pilotNickname").addEventListener("keydown",event=>{if(event.key==="Enter")savePilotNickname()});
+  return;
+ }
+ content.innerHTML='<div class="card"><h3>🏅 Таблица рекордов</h3><label class="setting-card"><span>Ник пилота</span><input id="pilotNickname" type="text" maxlength="20" autocomplete="nickname" placeholder="Введите ник"></label><button class="primary" id="saveNickname">СОХРАНИТЬ НИК</button><p class="settings-note">Ник будет показан рядом с результатами ваших забегов.</p><div class="setting-card"><span>Показывать</span><select id="leaderboardMode"><option value="best">Самый лучший счёт</option><option value="survival">Выживание</option><option value="endless">Бесконечность</option><option value="campaign">Кампания</option><option value="boss">Босс-раш</option><option value="time">На время</option><option value="challenge">Испытания</option></select></div><p id="personalBest" class="settings-note"></p><p id="leaderboardStatus" class="settings-note"></p><div id="leaderboardRows"></div><button id="refreshLeaderboard">ОБНОВИТЬ ТАБЛИЦУ</button></div><div class="grid"><div class="card"><h3>'+data.totalKills+'</h3><p>Уничтожено врагов</p></div><div class="card"><h3>'+data.best+'</h3><p>Лучший счёт</p></div><div class="card"><h3>'+data.totalGames+'</h3><p>Сыграно забегов</p></div><div class="card"><h3>'+data.totalCredits+'</h3><p>Всего заработано кредитов</p></div><div class="card"><h3>'+data.missions+'</h3><p>Пройдено кампаний и заданий</p></div><div class="card"><h3>'+formatDuration(data.totalPlayMs)+'</h3><p>Проведено в игре</p></div><div class="card"><h3>'+formatDuration(data.totalBattleMs)+'</h3><p>Проведено в сражениях</p></div><div class="card"><h3>'+new Date(data.firstPlayedAt).toLocaleDateString("ru-RU")+'</h3><p>Начал играть</p></div></div><button class="danger" id="resetProgressButton">!!!СБРОСИТЬ ВЕСЬ ПРОГРЕСС!!!</button>';
+ $("pilotNickname").value=data.nickname||"Пилот";
+ $("saveNickname").onclick=savePilotNickname;
+ $("leaderboardMode").onchange=loadLeaderboard;
+ $("refreshLeaderboard").onclick=loadLeaderboard;
+ $("resetProgressButton").onclick=beginReset;
+ loadLeaderboard();
+}
+function onlineHeaders(){return {apikey:ONLINE_LEADERBOARD.publishableKey,Authorization:"Bearer "+ONLINE_LEADERBOARD.publishableKey,"Content-Type":"application/json"}}
+async function reserveNickname(nickname){
+ const normalized=nickname.toLocaleLowerCase("ru-RU");
+ if(data.nicknameConfirmed&&normalized===String(data.nickname||"").toLocaleLowerCase("ru-RU"))return true;
+ if((data.nicknameReservations||[]).includes(normalized))return true;
+ if(!ONLINE_LEADERBOARD.url||!ONLINE_LEADERBOARD.publishableKey)return true;
+ const base=ONLINE_LEADERBOARD.url.replace(/\/$/,"")+"/rest/v1/";
+ const headers=onlineHeaders();
+ const registryQuery=new URLSearchParams({select:"nickname_key",nickname_key:"eq."+normalized,limit:"1"});
+ const registry=await fetch(base+ONLINE_LEADERBOARD.namesTable+"?"+registryQuery.toString(),{headers});
+ if(!registry.ok)throw new Error("Не удалось проверить таблицу зарезервированных ников.");
+ if((await registry.json()).length)return false;
+ const scoresQuery=new URLSearchParams({select:"nickname_key",nickname_key:"eq."+normalized,limit:"1"});
+ const scores=await fetch(base+ONLINE_LEADERBOARD.table+"?"+scoresQuery.toString(),{headers});
+ if(!scores.ok)throw new Error("Не удалось проверить таблицу рекордов.");
+ if((await scores.json()).length)return false;
+ const response=await fetch(base+ONLINE_LEADERBOARD.namesTable,{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify({nickname})});
+ if(response.status===409)return false;
+ if(!response.ok)throw new Error("Не удалось закрепить ник в онлайн-таблице.");
+ data.nicknameReservations.push(normalized);
+ return true;
+}
+async function savePilotNickname(){
+ const status=$("nicknameStatus");
+ const button=$("saveNickname");
+ const nickname=String($("pilotNickname").value||"").replace(/[<>]/g,"").replace(/\s+/g," ").trim().slice(0,20);
+ if(!nickname){if(status)status.textContent="Введите ник — без него статистика и рекорды не сохраняются.";else notify("Введите ник пилота");return;}
+ if(button)button.disabled=true;
+ if(status)status.textContent="Проверяю, свободен ли ник…";
+ try{
+  const available=await reserveNickname(nickname);
+  if(!available){if(status)status.textContent="Этот ник уже занят. Выбери другой.";else notify("Этот ник уже занят. Выбери другой.");if(button)button.disabled=false;return;}
+  data.nickname=nickname;
+  data.nicknameConfirmed=true;
+  save();
+  renderStats($("panelContent"));
+  if(ONLINE_LEADERBOARD.url&&ONLINE_LEADERBOARD.publishableKey)notify("Ник проверен и сохранён");
+  else notify("Ник сохранён в этом браузере");
+ }catch(error){
+  if(status)status.textContent="Не удалось проверить ник онлайн. Попробуй ещё раз позже.";else notify("Не удалось проверить ник онлайн");
+  if(button)button.disabled=false;
+ }
+}
+function localLeaderboardRows(mode){
+ const records=(data.records||[]).filter(record=>mode==="best"||getRecordMode(record)===mode);
+ records.sort((a,b)=>b.score-a.score);
+ return records.slice(0,10).map(record=>({nickname:record.nickname||data.nickname,score:record.score,mode:record.mode||getRecordMode(record),challenge_name:record.challengeName||"",wave_count:record.waveCount||record.wave_count||0,created_at:record.at?new Date(record.at).toISOString():""}));
+}
+async function loadLeaderboard(){
+ const selector=$("leaderboardMode");
+ const status=$("leaderboardStatus");
+ const container=$("leaderboardRows");
+ if(!selector||!status||!container)return;
+ const selectedMode=selector.value;
+ const personal=(data.records||[]).filter(record=>selectedMode==="best"||getRecordMode(record)===selectedMode).reduce((best,record)=>Math.max(best,record.score||0),0);
+ $("personalBest").textContent="Ваш лучший счёт"+(selectedMode==="best"?"":" в режиме «"+gameModeNames[selectedMode]+"»")+": "+personal;
+ let rows=localLeaderboardRows(selectedMode);
+ let online=false;
+ if(ONLINE_LEADERBOARD.url&&ONLINE_LEADERBOARD.publishableKey){
+  status.textContent="Загружаю онлайн-рекорды…";
+  try{
+   const query=new URLSearchParams({select:"nickname,score,mode,challenge_name,wave_count,created_at",order:"score.desc,created_at.asc",limit:"10"});
+   if(selectedMode!=="best")query.set("mode","eq."+selectedMode);
+   const response=await fetch(ONLINE_LEADERBOARD.url.replace(/\/$/,"")+"/rest/v1/"+ONLINE_LEADERBOARD.table+"?"+query.toString(),{headers:{apikey:ONLINE_LEADERBOARD.publishableKey,Authorization:"Bearer "+ONLINE_LEADERBOARD.publishableKey}});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   rows=await response.json();online=true;
+  }catch(error){status.textContent="Онлайн-таблица недоступна. Показаны сохранённые в этом браузере результаты.";}
+ }else status.textContent="Онлайн-таблица не подключена. Сейчас показаны рекорды только из этого браузера.";
+ if(online)status.textContent="Общие онлайн-рекорды · "+(selectedMode==="best"?"все режимы":gameModeNames[selectedMode]);
+ container.replaceChildren();
+ if(rows.length===0){const empty=document.createElement("p");empty.className="settings-note";empty.textContent="Для этого режима пока нет результатов.";container.append(empty);return;}
+ rows.slice(0,10).forEach((record,index)=>{
+  const card=document.createElement("div");card.className="card";
+  const heading=document.createElement("h3");heading.textContent=(index+1)+". "+(record.nickname||"Пилот")+" — "+(record.score||0)+" оч.";
+  const details=document.createElement("p");
+  const mode=record.mode&&gameModeNames[record.mode]?gameModeNames[record.mode]:gameModeNames[getRecordMode(record)];
+  details.textContent=(mode||"Рекорд")+" · Волн пройдено: "+(record.wave_count||0)+(record.challenge_name?" · "+record.challenge_name:"")+(record.created_at?" · "+new Date(record.created_at).toLocaleDateString("ru-RU"):"");
+  card.append(heading,details);container.append(card);
+ });
+}
 function dailyDateKey(){
  const now=new Date();
  return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
@@ -439,9 +586,7 @@ const settingsRows=[
  {group:"graphics",key:"reducedMotion",type:"toggle",label:"Уменьшить движение фона"},
  {group:"graphics",key:"hitFlash",type:"toggle",label:"Мигание при попадании"},
  {group:"graphics",key:"damageNumbers",type:"toggle",label:"Показывать числа урона"},
- {group:"gameplay",key:"autoFire",type:"toggle",label:"Автоматическая стрельба"},
- {group:"gameplay",key:"controlHints",type:"toggle",label:"Подсказки управления"},
- {group:"gameplay",key:"touchSize",type:"select",label:"Размер сенсорных кнопок",options:[["compact","Компактный"],["normal","Обычный"],["large","Крупный"]]}
+  {group:"gameplay",key:"autoFire",type:"toggle",label:"Автоматическая стрельба"}
 ];
 function settingControl(item){
  const value=data.settings[item.group][item.key];
@@ -508,11 +653,6 @@ function resetSettings(){
  renderPanel("settings");
  notify("Настройки сброшены");
 }
-function updateControlHints(){
- const hints=$("controlHints");
- const isPlaying=state==="playing";
- hints.classList.toggle("hidden",!isPlaying||!data.settings.gameplay.controlHints);
-}
 function starCountForQuality(){
  return ({low:55,medium:95,high:145})[data.settings.graphics.quality]||95;
 }
@@ -524,21 +664,50 @@ function syncStarCount(){
 function applySettings(){
  const graphics=data.settings.graphics;
  syncStarCount();
- document.documentElement.style.setProperty("--touch-size",({compact:"54px",normal:"65px",large:"70px"})[data.settings.gameplay.touchSize]||"65px");
- document.documentElement.style.setProperty("--touch-height",({compact:"50px",normal:"60px",large:"64px"})[data.settings.gameplay.touchSize]||"60px");
  if(!graphics.particles)particles=[];
  if(!graphics.screenShake||graphics.reducedMotion)shakeFrames=0;
- updateAudioLevels();
- updateControlHints();
+  updateAudioLevels();
 }
 
 function selectShip(i){if(!data.ships.includes(i)){if(data.credits<ships[i].cost)return notify("Недостаточно кредитов!");data.credits-=ships[i].cost;data.ships.push(i)}data.selectedShip=i;save();renderPanel("hangar");notify("Корабль выбран!")}
 function selectWeapon(i){if(!data.weapons.includes(i)){if(data.credits<weapons[i].cost)return notify("Недостаточно кредитов!");data.credits-=weapons[i].cost;data.weapons.push(i)}data.selectedWeapon=i;save();renderPanel("shop");notify("Оружие установлено!")}
 function buyUpgrade(id){const u=upgradeInfo.find(x=>x.id===id),lv=data.upgrades[id],price=Math.floor(u.base*Math.pow(1.65,lv));if(lv>=u.max)return;if(data.credits<price)return notify("Недостаточно кредитов!");data.credits-=price;data.upgrades[id]++;save();renderPanel("shop");notify("Модернизация установлена!")}
 function buyTech(id){const t=techs.find(x=>x.id===id);if(data.tech.includes(id))return;if(data.credits<t.cost)return notify("Недостаточно кредитов!");data.credits-=t.cost;data.tech.push(id);save();renderPanel("tech");notify("Технология изучена!")}
-function resetSave(){if(!confirm("Удалить весь игровой прогресс?"))return;localStorage.removeItem("galacticSave");data=defaultData();save();renderPanel("stats")}
-let state="menu",currentMode="survival",score=0,wave=1,hp=100,runCredits=0,kills=0,frame=0,remaining=90,spawnTimer=0,fireTimer=0,eventDuration=0,runSettled=true,difficulty="normal",abilityCooldown=0,missionRun=null,lastMissionWave=1,runBonuses={damage:1,speed:1,fireRate:1,credits:1,shield:0},routeType="",routeWavesRemaining=0,intermissionOpen=false,pendingRouteChoice=false,repairTimer=0,currentChallenge=null;
+const resetWarnings=[
+ "Вы точно уверены?",
+ "Вы уверены, что хотите это сделать?",
+ "Весь прогресс — кредиты, статистика, корабли, улучшения и технологии — будет сброшен.",
+ "Восстановить сброшенный прогресс будет нельзя. Чтобы отказаться, нажмите «Нет».",
+ "Последнее предупреждение: после нажатия «Да» ВЕСЬ ваш локальный прогресс будет сброшен. Сбросить весь прогресс? Онлайн-рекорды останутся в таблице."
+];
+let resetWarningIndex=0;
+function beginReset(){resetWarningIndex=0;showResetWarning();}
+function showResetWarning(){
+ $("panelScreen").classList.add("hidden");
+ $("resetWarningTitle").textContent="ПРЕДУПРЕЖДЕНИЕ "+(resetWarningIndex+1)+" ИЗ 5";
+ $("resetWarningText").textContent=resetWarnings[resetWarningIndex];
+ $("resetConfirm").classList.remove("hidden");
+}
+function cancelReset(){
+ $("resetConfirm").classList.add("hidden");
+ openPanel("stats");
+}
+function confirmReset(){
+ resetWarningIndex++;
+ if(resetWarningIndex<resetWarnings.length){showResetWarning();return;}
+ localStorage.removeItem("galacticSave");
+ data=defaultData();
+ ensureDailyMissions();
+ $("resetConfirm").classList.add("hidden");
+ save();
+ openPanel("stats");
+ notify("Локальный прогресс сброшен");
+}
+$("resetYes").onclick=confirmReset;
+$("resetNo").onclick=cancelReset;
+let state="menu",currentMode="survival",score=0,wave=1,waveKills=0,waveKillTarget=12,hp=100,runCredits=0,kills=0,frame=0,remaining=90,spawnTimer=0,fireTimer=0,eventDuration=0,runSettled=true,difficulty="normal",abilityCooldown=0,missionRun=null,lastMissionWave=1,runBonuses={damage:1,speed:1,fireRate:1,credits:1,shield:0,extraShots:0,pierce:0,score:1},runUpgradeCounts={},routeType="",routeWavesRemaining=0,intermissionOpen=false,pendingRouteChoice=false,repairTimer=0,currentChallenge=null;
 let enemies=[],shots=[],enemyShots=[],particles=[],objects=[],stars=[],damageTexts=[],boss=null,eventType="",eventTimer=0,player=null,campaignStage=0,bossesDefeated=0,bossMilestone=0,bossRespawnTimer=0,shakeFrames=0;
+let sectorTheme="core",sectorName="ЯДРО ГАЛАКТИКИ",statsTickAt=Date.now(),statsSaveAt=Date.now();
 let input={left:false,right:false,up:false,down:false,fire:false},pointer={x:W/2,y:H*.75,active:false,fire:false};difficulty=data.difficulty||"normal";
 resize();
 function shipStats(){const s=ships[data.selectedShip],u=data.upgrades,t=data.tech;return {hp:s.hp+u.armor*12+(t.includes("tech2")?20:0),speed:(s.speed+u.speed*.22)*(t.includes("tech3")?1.1:1),damage:s.damage+u.damage*.35+(t.includes("tech1")?.15:0),shield:u.shield,weapon:weapons[data.selectedWeapon]}}
@@ -565,20 +734,89 @@ const enemyCatalog=[
 ];
 const abilityNames=["Рывок","Фазовый скачок","Щит титана","Удар разрушителя","Импульс Новы"];
 ensureDailyMissions();
-const runUpgradeDefinitions=[
- {id:"damage",name:"Калибровка орудий",description:"+15% к урону на весь забег."},
- {id:"rapid",name:"Разгон импульса",description:"Выстрелы перезаряжаются на 15% быстрее."},
- {id:"hull",name:"Дополнительная броня",description:"+18 к максимальному и текущему здоровью."},
- {id:"repair",name:"Наноремонт",description:"Восстанавливает до 30 здоровья сразу."},
- {id:"thruster",name:"Форсаж",description:"+12% к скорости корабля."},
- {id:"shield",name:"Поляризованный щит",description:"Получаемый урон немного ниже."},
- {id:"credits",name:"Контракт корпорации",description:"+20% кредитов за этот забег."}
+const coreRunUpgradeDefinitions=[
+ {id:"damage",name:"Калибровка орудий",description:"+15% к урону на весь забег.",effect:"damage",amount:.15},
+ {id:"rapid",name:"Разгон импульса",description:"Выстрелы перезаряжаются на 15% быстрее.",effect:"fireRate",amount:.15},
+ {id:"hull",name:"Дополнительная броня",description:"+18 к максимальному и текущему здоровью.",effect:"hull",amount:18},
+ {id:"repair",name:"Наноремонт",description:"Восстанавливает до 30 здоровья сразу.",effect:"repair",amount:30},
+ {id:"thruster",name:"Форсаж",description:"+12% к скорости корабля.",effect:"speed",amount:.12},
+ {id:"shield",name:"Поляризованный щит",description:"Получаемый урон немного ниже.",effect:"shield",amount:1},
+ {id:"credits",name:"Контракт корпорации",description:"+20% кредитов за этот забег.",effect:"credits",amount:.2}
+];
+const repeatableRunUpgradeGroups=[
+ {effect:"damage",base:.025,description:"Немного увеличивает урон оружия.",names:["Микрофокус лазеров","Стабилизация плазмы","Калибровка линз","Усилитель импульса","Боевой конденсатор"]},
+ {effect:"fireRate",base:.025,description:"Немного ускоряет перезарядку оружия.",names:["Быстрый цикл затвора","Синхронизация катушек","Подача энергоканала","Импульсный таймер","Короткий разряд"]},
+ {effect:"hull",base:4,description:"Добавляет корпусу прочность и немного лечит.",names:["Керамическая накладка","Титановый шпангоут","Усиленный каркас","Резервные переборки","Соты брони"]},
+ {effect:"speed",base:.02,description:"Немного повышает скорость корабля.",names:["Форсунки бокового манёвра","Лёгкий топливный контур","Векторный ускоритель","Динамическая стабилизация","Импульсный руль"]},
+ {effect:"shield",base:.35,description:"Немного уменьшает получаемый урон.",names:["Поляризация поля","Защитная сетка","Отвод энергии","Экран рассеивания","Резонанс щита"]},
+ {effect:"credits",base:.04,description:"Увеличивает кредиты за уничтожение врагов.",names:["Контракт за обломки","Сканер трофеев","Переработка сплавов","Премия за точность","Сборщик энергии"]},
+ {effect:"score",base:.03,description:"Увеличивает очки за уничтожение врагов.",names:["Тактическая отметка","Боевая аналитика","Расчёт траектории","Система комбо","Прицельная оценка"]},
+ {effect:"shots",base:1,description:"Добавляет один снаряд к залпу; общий предел — 7 снарядов.",names:["Боковой излучатель","Раздвоитель импульса","Крыльевой лазер","Дополнительная катушка","Веерный модуль"]},
+ {effect:"pierce",base:1,description:"Снаряды проходят сквозь дополнительного врага.",names:["Пробивное ядро","Фазовый наконечник","Игла корпорации","Сверлящий импульс","Проникающий заряд"]},
+ {effect:"repair",base:18,description:"Восстанавливает здоровье корабля.",names:["Медицинский нанит","Полевой ремонт","Автозаплатка","Ремонтный дрон","Запасная капсула"]}
+];
+const repeatableRunUpgradeDefinitions=repeatableRunUpgradeGroups.flatMap((group,groupIndex)=>group.names.map((name,index)=>({
+ id:"repeat_"+(groupIndex+1)+"_"+(index+1),name,description:group.description,
+ effect:group.effect,amount:group.base*(1+index*.12),category:"repeatable",maxUses:null
+})));
+const oneTimeRunUpgradeDefinitions=[
+ {id:"once_singularity",name:"Ядро сингулярности",description:"Один раз за забег: +35% к урону.",effect:"damage",amount:.35,category:"once",maxUses:1},
+ {id:"once_overclock",name:"Сверхразгон оружия",description:"Один раз за забег: перезарядка быстрее на 25%.",effect:"fireRate",amount:.25,category:"once",maxUses:1},
+ {id:"once_bulkhead",name:"Тяжёлые переборки",description:"Один раз за забег: +45 к максимальному здоровью.",effect:"hull",amount:45,category:"once",maxUses:1},
+ {id:"once_medbay",name:"Медицинский отсек",description:"Один раз за забег: восстановить до 90 здоровья.",effect:"repair",amount:90,category:"once",maxUses:1},
+ {id:"once_afterburner",name:"Форсажный блок",description:"Один раз за забег: скорость выше на 25%.",effect:"speed",amount:.25,category:"once",maxUses:1},
+ {id:"once_aegis",name:"Щит «Эгида»",description:"Один раз за забег: заметно снизить входящий урон.",effect:"shield",amount:2,category:"once",maxUses:1},
+ {id:"once_contract",name:"Золотой контракт",description:"Один раз за забег: +50% кредитов за врагов.",effect:"credits",amount:.5,category:"once",maxUses:1},
+ {id:"once_barrage",name:"Главный залп",description:"Один раз за забег: добавить 2 снаряда к залпу.",effect:"shots",amount:2,category:"once",maxUses:1},
+ {id:"once_piercing",name:"Фазовые боеголовки",description:"Один раз за забег: пробивать ещё 2 врагов.",effect:"pierce",amount:2,category:"once",maxUses:1},
+ {id:"once_tactics",name:"Тактический компьютер",description:"Один раз за забег: +35% очков за врагов.",effect:"score",amount:.35,category:"once",maxUses:1}
+];
+const limitedRunUpgradeGroups=[
+ {effect:"damage",amount:.07,uses:4,names:["Усиленный фокус","Плазменный резонатор","Бронебойный импульс","Двойной конденсатор","Спектральная линза"]},
+ {effect:"fireRate",amount:.06,uses:4,names:["Турбоподача","Квантовый спуск","Сдвоенный цикл","Быстрый накопитель","Импульсный разгон"]},
+ {effect:"hull",amount:12,uses:3,names:["Боковая бронеплита","Карбоновая оболочка","Аварийный каркас","Композитный корпус","Резервная броня"]},
+ {effect:"shield",amount:.65,uses:3,names:["Защитный контур","Щитовой усилитель","Отражающий слой","Энергобарьер","Экран от осколков"]},
+ {effect:"shots",amount:1,uses:3,names:["Второй боковой ствол","Тройной излучатель","Пакет дробящих лучей","Узел залпового огня","Расширитель строя"]},
+ {effect:"pierce",amount:1,uses:3,names:["Пробойный сердечник","Ионный бур","Фазовый прокол","Игла-разделитель","Каскадный заряд"]}
+];
+const limitedRunUpgradeDefinitions=limitedRunUpgradeGroups.flatMap((group,groupIndex)=>group.names.map((name,index)=>({
+ id:"limited_"+(groupIndex+1)+"_"+(index+1),name,
+ description:group.effect==="shots"?"+1 снаряд к залпу. Можно выбрать до "+group.uses+" раз.":
+ group.effect==="pierce"?"Снаряды проходят сквозь ещё одного врага. Можно выбрать до "+group.uses+" раз.":
+ group.effect==="hull"?"+"+group.amount+" к корпусу. Можно выбрать до "+group.uses+" раз.":
+ "Усиливает корабль. Можно выбрать до "+group.uses+" раз.",
+ effect:group.effect,amount:group.amount*(1+index*.08),category:"limited",maxUses:group.uses
+})));
+const runUpgradeDefinitions=[...coreRunUpgradeDefinitions,...repeatableRunUpgradeDefinitions,...oneTimeRunUpgradeDefinitions,...limitedRunUpgradeDefinitions];
+const bossCatalog=[
+ {name:"ПУСТОТНЫЙ РАЗРУШИТЕЛЬ",attackId:0,attackName:"прицельный тройной залп",color:"#9c47de",shape:0},
+ {name:"ТИТАН НЕБУЛЫ",attackId:1,attackName:"широкий веер залпов",color:"#3976b9",shape:1},
+ {name:"ПОГЛОТИТЕЛЬ",attackId:2,attackName:"кольцо пустотных снарядов",color:"#7346af",shape:2},
+ {name:"КАРАЮЩАЯ ЗВЕЗДА",attackId:3,attackName:"самонаводящиеся торпеды",color:"#c84d5d",shape:3},
+ {name:"ЛЕВИАФАН",attackId:4,attackName:"скользящий лазерный луч",color:"#277a88",shape:4},
+ {name:"ЖЕЛЕЗНЫЙ КОМЕТ",attackId:5,attackName:"перекрёстный залп",color:"#a84e36",shape:5},
+ {name:"ХРОНОФАГ",attackId:6,attackName:"вращающаяся спираль",color:"#693da2",shape:0},
+ {name:"МОГИЛЬЩИК СИСТЕМ",attackId:7,attackName:"мины с отложенным взрывом",color:"#87703a",shape:1},
+ {name:"АРХОНТ ИСКРЫ",attackId:8,attackName:"три лазерные колонны",color:"#a33662",shape:2},
+ {name:"БУРЕВЕСТНИК",attackId:9,attackName:"двойные синусоидальные волны",color:"#287b95",shape:3},
+ {name:"МЕДНЫЙ КАРАТЕЛЬ",attackId:10,attackName:"рикошетные диски",color:"#9d6d2c",shape:4},
+ {name:"ГЛУБИННЫЙ ЖНЕЦ",attackId:11,attackName:"ускоряющиеся иглы",color:"#9f3158",shape:5},
+ {name:"СТРАЖ ПЕЛЕНЫ",attackId:12,attackName:"занавес с движущимся проходом",color:"#397b83",shape:0},
+ {name:"СФЕРА РАСПАДА",attackId:13,attackName:"расширяющиеся кольца",color:"#6a43aa",shape:1},
+ {name:"МЕТЕОРНЫЙ КОРОЛЬ",attackId:14,attackName:"прицельный метеоритный дождь",color:"#a85b32",shape:2},
+ {name:"ОРБИТАЛЬНЫЙ ПАСТЫРЬ",attackId:15,attackName:"вращающиеся спутники",color:"#287c73",shape:3},
+ {name:"ПИРАТСКАЯ МАТРИАРХИНЯ",attackId:16,attackName:"боковые залпы-щипцы",color:"#a43c52",shape:4},
+ {name:"ЭХО КОЛЛАПСА",attackId:17,attackName:"залп с задержанным запуском",color:"#8d7540",shape:5},
+ {name:"РАЗДЕЛИТЕЛЬ",attackId:18,attackName:"кассетные бомбы",color:"#b24c36",shape:0},
+ {name:"ЗАТМЕНИЕ",attackId:19,attackName:"лазерные дорожки с безопасным окном",color:"#673d83",shape:1}
 ];
 const routeDefinitions=[
- {id:"quiet",name:"Тихий сектор",description:"Враги медленнее, а волны приходят реже на следующие 3 волны."},
- {id:"supply",name:"Заброшенный склад",description:"Сразу добавляет 75 кредитов к награде забега."},
- {id:"danger",name:"Пиратский узел",description:"Враги быстрее, зато кредиты с них увеличены на 50% на 3 волны."}
+ {id:"quiet",name:"Край Пепельной Туманности",theme:"nebula",description:"Фиолетово-синяя дымка скрывает окраину. Враги медленнее, а волны приходят реже следующие 3 волны."},
+ {id:"supply",name:"Некрополь Орбитальных Станций",theme:"grave",description:"Ржавые станции кружат среди янтарных обломков. Забери аварийный запас: +75 кредитов."},
+ {id:"danger",name:"Разлом Чёрного Солнца",theme:"rift",description:"Изумрудный разлом ускоряет врагов, но награда за них выше на 50% следующие 3 волны."}
 ];
+// Укажи адрес проекта и Publishable key Supabase, чтобы включить общую таблицу рекордов.
+const ONLINE_LEADERBOARD={url:"",publishableKey:"",table:"leaderboard",namesTable:"pilot_names"};
 // Все заменяемые аудиофайлы находятся в папке sounds.
 const soundFiles = {
   shot: "sounds/shot.mp3",
@@ -735,62 +973,137 @@ function handleBossDefeated(){
  addCredits(120);
  notify("БОСС ПОБЕЖДЁН! +120 КРЕДИТОВ");
  if(currentMode==="challenge"&&currentChallenge&&currentChallenge.targetBoss&&bossesDefeated>=currentChallenge.targetBoss){finish(true);return;}
- if(currentMode==="boss"&&bossesDefeated>=5){finish(true);return;}
+ if(currentMode==="boss"&&bossesDefeated>=20){finish(true);return;}
  if(currentMode==="campaign"&&campaignStage>=5){finish(true);return;}
  if(currentMode==="campaign")notify("ЭТАП ПРОЙДЕН! ГОТОВЬСЯ К СЛЕДУЮЩЕМУ");
+}
+function bossShot(angle,speed,extra={},x,y){
+ if(!boss)return;
+ const startX=x===undefined?boss.x:x;
+ const startY=y===undefined?boss.y+boss.r*.55:y;
+ enemyShots.push(Object.assign({
+  x:startX,y:startY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+  r:6,damage:11,color:"#ff547a"
+ },extra));
+}
+function bossRing(count,speed,offset=0,extra={}){
+ for(let index=0;index<count;index++)bossShot(offset+index*Math.PI*2/count,speed,extra);
 }
 function fireBossPattern(){
  if(!boss)return;
  const phase=boss.phase;
- const direction=Math.atan2(player.y-boss.y,player.x-boss.x);
- if(phase===1){
-  for(let spread=-1;spread<=1;spread++){
-   const angle=direction+spread*.16;
-   enemyShots.push({x:boss.x,y:boss.y+28,vx:Math.cos(angle)*3.2,vy:Math.sin(angle)*3.2});
-  }
-  boss.attack=245;
- }else if(phase===2){
-  const count=7;
-  for(let shot=0;shot<count;shot++){
-   const angle=Math.PI/2+(shot-(count-1)/2)*.22;
-   enemyShots.push({x:boss.x,y:boss.y+28,vx:Math.cos(angle)*3.25,vy:Math.sin(angle)*3.25});
-  }
-  boss.attack=215;
- }else{
-  const count=9;
-  for(let shot=0;shot<count;shot++){
-   const angle=direction+(shot-(count-1)/2)*.15;
-   enemyShots.push({x:boss.x,y:boss.y+28,vx:Math.cos(angle)*3.8,vy:Math.sin(angle)*3.8});
-  }
-  boss.attack=185;
+ const aim=Math.atan2(player.y-boss.y,player.x-boss.x);
+ const speed=2.45+phase*.42;
+ const center=boss.y+boss.r*.55;
+ switch(boss.attackId){
+  case 0: // Прицельный тройной залп.
+   for(let spread=-1;spread<=1;spread++)bossShot(aim+spread*.14,speed,{r:6});
+   break;
+  case 1: // Широкий веер.
+   for(let spread=-4;spread<=4;spread++)bossShot(Math.PI/2+spread*.17,speed,{r:6,color:"#ff9858"});
+   break;
+  case 2: // Кольцо во все стороны.
+   bossRing(14,2.35+phase*.22,frame*.012,{r:5,color:"#d986ff"});
+   break;
+  case 3: // Две торпеды, которые доворачивают на игрока.
+   for(const side of [-.16,.16])bossShot(aim+side,2.1+phase*.25,{kind:"seeker",turnRate:.035,speed:3.25+phase*.25,r:9,damage:15,color:"#ff6f43"});
+   break;
+  case 4: // Лазерная полоса скользит по диагонали.
+   enemyShots.push({kind:"sweep",x:W*.15,y:center+18,vx:0,vy:2.9+phase*.25,originX:W*.15,age:0,life:Math.ceil(H/3),amplitude:W*.7,width:24,damage:16,r:12,color:"#ff405f",warning:34});
+   break;
+  case 5: // Перекрёстный залп из восьми лучей.
+   bossRing(8,2.9+phase*.25,Math.PI/8,{r:6,color:"#6ee7ff"});
+   break;
+  case 6: // Вращающаяся спираль.
+   for(let index=0;index<12;index++)bossShot(frame*.035+index*.34,2.65+phase*.18,{r:5,color:"#c77bff"});
+   break;
+  case 7: // Мины зависают, затем взрываются кольцом.
+   for(let index=0;index<5;index++)bossShot(Math.PI/2+(index-2)*.23,1.25,{kind:"mine",fuse:115+index*8,r:10,damage:14,color:"#ffb347"});
+   break;
+  case 8: // Три предупреждённые вертикальные колонны.
+   for(const x of [W*.23,W*.5,W*.77])enemyShots.push({kind:"beam",x,y:center,warning:48,life:66,width:25,damage:18,r:12,color:"#ff3c6a"});
+   break;
+  case 9: // Две синусоидальные волны со встречными колебаниями.
+   for(const side of [-1,1])bossShot(Math.PI/2,3.05+phase*.2,{kind:"sine",baseX:boss.x+side*17,age:0,amplitude:W*.12,phase:side*Math.PI,r:6,color:side<0?"#42d9ff":"#c56eff"},boss.x+side*17,center);
+   break;
+  case 10: // Отскакивающие диски отражаются от стен.
+   for(const side of [-1,1])bossShot(Math.PI/2+side*.24,3.2,{kind:"bounce",r:9,damage:14,color:"#ffd05c"});
+   break;
+  case 11: // Разгоняющиеся иглы ускоряются по пути.
+   for(let spread=-2;spread<=2;spread++)bossShot(aim+spread*.095,2.1,{kind:"accelerate",acceleration:.055,speedCap:6.2,r:4,damage:10,color:"#ff496d"});
+   break;
+  case 12: // Занавес из снарядов оставляет меняющийся проход.
+   {
+    const count=11;
+    const gap=Math.min(count-1,Math.floor((.5+.5*Math.sin(frame*.018))*count));
+    for(let index=0;index<count;index++){
+     if(Math.abs(index-gap)<=1)continue;
+     bossShot(Math.PI/2+(index-(count-1)/2)*.055,3.3,{r:7,damage:13,color:"#8eeeff"},boss.x+(index-(count-1)/2)*13,center);
+    }
+   }
+   break;
+  case 13: // Кольцо расширяется и прокатывается по полю.
+   for(let index=0;index<3;index++)enemyShots.push({kind:"expanding",originX:boss.x,originY:center,angle:index*Math.PI/3,radius:12+index*10,radialSpeed:2.25+phase*.15,age:0,life:210,r:7,damage:12,color:"#b982ff"});
+   break;
+  case 14: // Прицельный метеоритный дождь.
+   for(let index=0;index<7;index++){
+    const targetX=clamp(player.x+(index-3)*rand(35,58),18,W-18);
+    objects.push({x:targetX+rand(-80,80),targetX,y:-rand(20,H*.4),r:rand(13,20),vy:4.6+phase*.45,vx:(targetX-boss.x)*.002,hp:2,max:2,kind:"bossMeteor"});
+   }
+   break;
+  case 15: // Спутники вращаются вокруг босса, затем разлетаются.
+   for(let index=0;index<6;index++)enemyShots.push({kind:"orbit",originX:boss.x,originY:center,angle:index*Math.PI/3,orbitRadius:boss.r+14,orbitSpeed:.09+phase*.008,orbitFrames:78,speed:3.15,r:8,damage:14,color:"#62ffdb"});
+   break;
+  case 16: // Залпы с боков смыкаются как щипцы.
+   for(const side of [-1,1]){
+    const x=side<0?18:W-18;
+    const angle=Math.atan2(player.y-center,player.x-x);
+    for(let spread=-1;spread<=1;spread++)bossShot(angle+spread*.12,3.3,{r:7,damage:14,color:"#ff7559"},x,center+rand(-30,30));
+   }
+   break;
+  case 17: // Залп замирает и стартует после короткой паузы.
+   for(let spread=-2;spread<=2;spread++)bossShot(aim+spread*.1,3.7,{kind:"delayed",delay:52,savedAngle:aim+spread*.1,savedSpeed:3.7,r:7,damage:14,color:"#ffe36b"});
+   break;
+  case 18: // Кассетная бомба распадается на пять игл.
+   for(let spread=-1;spread<=1;spread++)bossShot(aim+spread*.12,2.5,{kind:"split",fuse:70,speed:3.5,r:10,damage:13,color:"#ff8a4d"});
+   break;
+  case 19: // Лазерные дорожки оставляют одно безопасное окно.
+   {
+    const columns=8;
+    const safeColumn=clamp(Math.floor(player.x/W*columns),0,columns-1);
+    for(let index=0;index<columns;index++){
+     if(index===safeColumn)continue;
+     enemyShots.push({kind:"beam",x:(index+.5)*W/columns,y:0,warning:55,life:78,width:Math.max(16,W/columns*.56),damage:19,r:12,color:"#ff3e72"});
+    }
+   }
+   break;
  }
  boss.telegraph=0;
+ boss.attack=270-phase*30;
  $("bossbar").classList.remove("warning");
- $("bossName").textContent=boss.name+" · ФАЗА "+boss.phase;
+ $("bossName").textContent=boss.name+" · ФАЗА "+boss.phase+" — "+boss.attackName;
 }
 function updateBoss(){
  if(!boss)return;
+ const previousPhase=boss.phase;
  boss.phase=boss.hp<boss.max*.35?3:boss.hp<boss.max*.7?2:1;
- if(boss.phase!==boss.lastPhase){
+ if(boss.phase!==previousPhase){
   boss.lastPhase=boss.phase;
-  boss.attack=70;
-  boss.telegraph=42;
-  boss.attackName=boss.phase===1?"прицельный залп":boss.phase===2?"широкий веер":"быстрая очередь";
   notify("БОСС ПЕРЕХОДИТ В ФАЗУ "+boss.phase);
-  $("bossbar").classList.add("warning");
   $("bossName").textContent=boss.name+" · ФАЗА "+boss.phase+" — "+boss.attackName;
  }
- const movementRate=boss.phase===3?.021:boss.phase===2?.015:.01;
- boss.x=W/2+Math.sin(frame*movementRate)*W*.27;
- boss.y=boss.y<115?boss.y+2:112+(boss.phase===3?Math.sin(frame*.024)*16:0);
+ // Плавное движение с непрерывной фазой времени не дёргается при смене фазы босса.
+ boss.motion=(boss.motion||0)+.012;
+ boss.x=W/2+Math.sin(boss.motion)*Math.min(W*.27,220);
+ if(boss.y<112)boss.y+=(112-boss.y)*.045;
+ else boss.y=112+Math.sin(boss.motion*.55)*7;
  if(boss.telegraph>0){
   boss.telegraph--;
   if(boss.telegraph===0)fireBossPattern();
  }else{
   boss.attack--;
-  if(boss.attack<=42){
-   boss.telegraph=42;
-   boss.attackName=boss.phase===1?"прицельный залп":boss.phase===2?"широкий веер":"быстрая очередь";
+  if(boss.attack<=48){
+   boss.telegraph=48;
    $("bossbar").classList.add("warning");
    $("bossName").textContent=boss.name+" · ГОТОВИТ "+boss.attackName.toUpperCase();
   }
@@ -812,22 +1125,45 @@ function openWaveIntermission(newWave){
  intermissionOpen=true;
  pendingRouteChoice=newWave>1&&newWave%3===0;
  $("upgradeTitle").textContent="ВОЛНА "+newWave+" · ВЫБЕРИ УЛУЧШЕНИЕ";
- $("upgradeChoices").innerHTML=shuffleCopy(runUpgradeDefinitions).slice(0,3).map(item=>
-  '<article class="card run-choice-card"><div><h3>'+item.name+'</h3><p>'+item.description+'</p></div><button class="primary" onclick="chooseRunUpgrade(\''+item.id+'\')">ВЫБРАТЬ</button></article>'
- ).join("");
+ $("upgradeSubtitle").textContent="Предыдущая волна очищена. Цель новой — "+waveKillTarget+" врагов. Выбери одно из 6 улучшений.";
+ const choices=shuffleCopy(getAvailableRunUpgrades()).slice(0,6);
+ $("upgradeChoices").innerHTML=choices.map(item=>{
+  const uses=runUpgradeCounts[item.id]||0;
+  const availability=item.maxUses===1?"Один раз за забег":Number.isFinite(item.maxUses)?"Осталось выборов: "+(item.maxUses-uses):"Можно выбирать снова";
+  return '<article class="card run-choice-card"><div><h3>'+item.name+'</h3><p>'+item.description+'</p><small>'+availability+'</small></div><button class="primary" onclick="chooseRunUpgrade(\''+item.id+'\')">ВЫБРАТЬ</button></article>';
+ }).join("");
  $("routeScreen").classList.add("hidden");
  $("upgradeScreen").classList.remove("hidden");
+}
+function getAvailableRunUpgrades(){
+ return runUpgradeDefinitions.filter(item=>{
+  const uses=runUpgradeCounts[item.id]||0;
+  if(Number.isFinite(item.maxUses)&&uses>=item.maxUses)return false;
+  if(item.effect==="shots"&&runBonuses.extraShots>=6)return false;
+  if(item.effect==="pierce"&&runBonuses.pierce>=5)return false;
+  if(item.effect==="repair"&&hp>=(player.maxHp||shipStats().hp)-1)return false;
+  return true;
+ });
+}
+function applyRunUpgrade(upgrade){
+ const amount=upgrade.amount;
+ if(upgrade.effect==="damage")runBonuses.damage*=1+amount;
+ if(upgrade.effect==="fireRate")runBonuses.fireRate*=1-amount;
+ if(upgrade.effect==="hull"){player.maxHp+=amount;hp+=amount;}
+ if(upgrade.effect==="repair")hp=Math.min(player.maxHp||shipStats().hp,hp+amount);
+ if(upgrade.effect==="speed")runBonuses.speed*=1+amount;
+ if(upgrade.effect==="shield")runBonuses.shield+=amount;
+ if(upgrade.effect==="credits")runBonuses.credits*=1+amount;
+ if(upgrade.effect==="score")runBonuses.score*=1+amount;
+ if(upgrade.effect==="shots")runBonuses.extraShots=Math.min(6,runBonuses.extraShots+amount);
+ if(upgrade.effect==="pierce")runBonuses.pierce=Math.min(5,runBonuses.pierce+amount);
 }
 function chooseRunUpgrade(id){
  const upgrade=runUpgradeDefinitions.find(item=>item.id===id);
  if(!upgrade||!intermissionOpen)return;
- if(id==="damage")runBonuses.damage*=1.15;
- if(id==="rapid")runBonuses.fireRate*=.85;
- if(id==="hull"){player.maxHp+=18;hp+=18;}
- if(id==="repair")hp=Math.min(player.maxHp,hp+30);
- if(id==="thruster")runBonuses.speed*=1.12;
- if(id==="shield")runBonuses.shield+=1;
- if(id==="credits")runBonuses.credits*=1.2;
+ if(!getAvailableRunUpgrades().some(item=>item.id===id))return;
+ applyRunUpgrade(upgrade);
+ runUpgradeCounts[id]=(runUpgradeCounts[id]||0)+1;
  $("upgradeScreen").classList.add("hidden");
  if(pendingRouteChoice){openRouteChoice();return;}
  intermissionOpen=false;
@@ -844,8 +1180,11 @@ function openRouteChoice(){
 function chooseRoute(id){
  const route=routeDefinitions.find(item=>item.id===id);
  if(!route||!intermissionOpen)return;
- routeType=id==="quiet"?"quiet":id==="danger"?"danger":"";
- routeWavesRemaining=id==="supply"?0:3;
+  routeType=id==="quiet"?"quiet":id==="danger"?"danger":"";
+  sectorName=route.name;
+  sectorTheme=route.theme;
+  rebuildBackground();
+  routeWavesRemaining=id==="supply"?0:3;
  if(id==="supply")addCredits(75);
  pendingRouteChoice=false;
  $("routeScreen").classList.add("hidden");
@@ -864,9 +1203,13 @@ function startGame(mode,challengeId){
  missionRun={...missionTemplates[Math.floor(Math.random()*missionTemplates.length)],progress:0};
  lastMissionWave=1;
  abilityCooldown=0;
- runBonuses={damage:1,speed:1,fireRate:1,credits:1,shield:0};
+ runBonuses={damage:1,speed:1,fireRate:1,credits:1,shield:0,extraShots:0,pierce:0,score:1};
+ runUpgradeCounts={};
  routeType="";
  routeWavesRemaining=0;
+  sectorTheme="core";
+  sectorName="ЯДРО ГАЛАКТИКИ";
+  rebuildBackground();
  intermissionOpen=false;
  pendingRouteChoice=false;
  repairTimer=rand(520,720);
@@ -874,13 +1217,12 @@ function startGame(mode,challengeId){
  $("upgradeScreen").classList.add("hidden");
  $("routeScreen").classList.add("hidden");
  $("hud").style.display="flex";
- $("mobile").style.display="flex";
  $("bossbar").style.display="none";
  $("bossbar").classList.remove("warning");
  const st=shipStats();
  const maxHealth=st.hp*(difficulty==="easy"?1.25:difficulty==="hard"?.82:1);
  hp=maxHealth;
- score=0;wave=1;runCredits=0;kills=0;frame=0;remaining=90;
+ score=0;wave=1;waveKills=0;waveKillTarget=12;runCredits=0;kills=0;frame=0;remaining=90;
  spawnTimer=30;fireTimer=0;
  enemies=[];shots=[];enemyShots=[];particles=[];objects=[];damageTexts=[];
  boss=null;shakeFrames=0;eventType="";eventDuration=0;eventTimer=900;
@@ -907,9 +1249,11 @@ function updateHUD(){
  $("score").textContent=score;
  $("runCredits").textContent=runCredits;
  $("wave").textContent=wave;
+ $("waveProgress").textContent=waveKills+"/"+waveKillTarget;
  $("hp").textContent=Math.max(0,Math.ceil(hp));
- if($("abilityBtn"))$("abilityBtn").textContent=abilityCooldown>0?"⚡ "+Math.ceil(abilityCooldown/60)+"с":"⚡ "+abilityNames[data.selectedShip];
- if(currentChallenge){
+  if($("abilityBtn"))$("abilityBtn").textContent=abilityCooldown>0?"⚡ "+Math.ceil(abilityCooldown/60)+"с":"⚡ "+abilityNames[data.selectedShip];
+ $("sectorBadge").textContent="СЕКТОР: "+sectorName;
+  if(currentChallenge){
   $("missionHud").textContent="ИСПЫТАНИЕ: "+currentChallenge.name+challengeProgressText();
   $("missionHud").classList.remove("hidden");
  }else if(missionRun){
@@ -917,7 +1261,6 @@ function updateHUD(){
   $("missionHud").classList.remove("hidden");
  }
 }
-function updateHUD(){$("score").textContent=score;$("runCredits").textContent=runCredits;$("wave").textContent=wave;$("hp").textContent=Math.max(0,Math.ceil(hp));if($("abilityBtn"))$("abilityBtn").textContent=abilityCooldown>0?"⚡ "+Math.ceil(abilityCooldown/60)+"с":"⚡ "+abilityNames[data.selectedShip];if(missionRun){$("missionHud").textContent="ЗАДАНИЕ: "+missionRun.name+" · "+Math.min(missionRun.progress,missionRun.goal)+"/"+missionRun.goal+" · "+missionRun.reward+" ◈";$("missionHud").classList.remove("hidden")}}
 function pauseGame(){
  if(state!=="playing")return;
  state="paused";
@@ -941,7 +1284,6 @@ function quitGame(){
  state="menu";
  applySettings();
  $("hud").style.display="none";
- $("mobile").style.display="none";
  $("bossbar").style.display="none";
  backMenu();
 }
@@ -1033,16 +1375,17 @@ function spawnEnemy() {
 }
 function spawnBoss(){
  const n=bossesDefeated+1;
+ const definition=bossCatalog[(n-1)%bossCatalog.length];
  const difficultyScale=difficulty==="easy"?.82:difficulty==="hard"?1.3:1;
  const challengeScale=currentChallenge&&currentChallenge.bossScale?currentChallenge.bossScale:1;
- const maxHealth=(100+n*65)*difficultyScale*challengeScale;
+ const maxHealth=(110+Math.min(n,14)*27+Math.max(0,n-14)*12)*difficultyScale*challengeScale;
  boss={
   x:W/2,y:-100,r:55,max:maxHealth,hp:maxHealth,
-  phase:1,lastPhase:1,telegraph:0,attack:300,attackName:"прицельный залп",
-  variant:n,
-  name:["ПУСТОТНЫЙ РАЗРУШИТЕЛЬ","ТИТАН НЕБУЛЫ","ПОГЛОТИТЕЛЬ","КАРАЮЩАЯ ЗВЕЗДА","ЛЕВИАФАН"][Math.min(n-1,4)]
+  phase:1,lastPhase:1,telegraph:0,attack:240,attackName:definition.attackName,
+  attackId:definition.attackId,color:definition.color,shape:definition.shape,
+  variant:n,motion:0,name:definition.name
  };
- $("bossName").textContent=boss.name+" · ФАЗА 1";
+ $("bossName").textContent=boss.name+" · ФАЗА 1 — "+boss.attackName;
  $("bossbar").classList.remove("warning");
  $("bossbar").style.display="block";
 }
@@ -1051,8 +1394,13 @@ function shoot(){
  const st=shipStats();
  const w=currentChallenge&&currentChallenge.forceLaser?weapons[0]:st.weapon;
  const damage=(w.damage+st.damage-1)*runBonuses.damage;
- const add=x=>shots.push({x,y:player.y-20,vy:w.name==="Ракеты"?-7:-10,damage,r:w.name==="Ракеты"?7:4,rocket:w.name==="Ракеты",blast:78});
- if(w.name==="Двойной лазер"){add(player.x-9);add(player.x+9)}else add(player.x);
+ const baseCount=w.name==="Двойной лазер"?2:1;
+ const projectileCount=Math.min(7,baseCount+runBonuses.extraShots);
+ const add=x=>shots.push({x,y:player.y-20,vy:w.name==="Ракеты"?-7:-10,damage,r:w.name==="Ракеты"?7:4,rocket:w.name==="Ракеты",blast:78,pierce:runBonuses.pierce});
+ for(let index=0;index<projectileCount;index++){
+  const offset=(index-(projectileCount-1)/2)*12;
+  add(player.x+offset);
+ }
  fireTimer=Math.max(3,Math.round(w.rate*runBonuses.fireRate));
 }
 function burst(x,y,color,n=12){
@@ -1097,8 +1445,9 @@ function awardKill(enemy) {
   };
 
   playSound("explosion");
-  score += rewards[enemy.type] || 10;
+  score += Math.round((rewards[enemy.type] || 10)*runBonuses.score);
   kills++;
+  waveKills++;
 
   if (missionRun && missionRun.kind === "kills") {
     missionRun.progress++;
@@ -1139,9 +1488,20 @@ function checkAchievements(){if(data.totalKills>=1)unlock("first","Первый 
 function isChallengeComplete(){
  if(!currentChallenge)return false;
  if(currentChallenge.targetKills)return kills>=currentChallenge.targetKills;
- if(currentChallenge.targetWaves)return kills>=currentChallenge.targetWaves*12;
+ if(currentChallenge.targetWaves)return wave>currentChallenge.targetWaves;
  if(currentChallenge.targetBoss)return bossesDefeated>=currentChallenge.targetBoss;
  return false;
+}
+async function submitOnlineScore(record){
+ if(!ONLINE_LEADERBOARD.url||!ONLINE_LEADERBOARD.publishableKey)return;
+ try{
+  const response=await fetch(ONLINE_LEADERBOARD.url.replace(/\/$/,"")+"/rest/v1/"+ONLINE_LEADERBOARD.table,{
+   method:"POST",
+   headers:{apikey:ONLINE_LEADERBOARD.publishableKey,Authorization:"Bearer "+ONLINE_LEADERBOARD.publishableKey,"Content-Type":"application/json",Prefer:"return=minimal"},
+   body:JSON.stringify({nickname:record.nickname,score:record.score,mode:record.mode,challenge_name:record.challengeName,wave_count:record.waveCount,difficulty:record.difficulty})
+  });
+  if(!response.ok)throw new Error("HTTP "+response.status);
+ }catch(error){console.warn("Не удалось отправить результат в онлайн-таблицу.",error);}
 }
 function finish(win){
  if(state==="ended")return;
@@ -1153,23 +1513,26 @@ function finish(win){
  $("bossbar").style.display="none";
  $("bossbar").classList.remove("warning");
  $("hud").style.display="none";
- $("mobile").style.display="none";
- if(score>data.best)data.best=score;
+ if(data.nicknameConfirmed&&score>data.best)data.best=score;
  if(missionRun&&missionRun.progress>=missionRun.goal){
   addCredits(missionRun.reward);
   data.missions++;
   notify("ЗАДАНИЕ ВЫПОЛНЕНО! +"+missionRun.reward+" КРЕДИТОВ");
  }
- data.records=data.records||[];
- data.records.push({
-  score,
-  modeName:currentMode==="challenge"?"Испытание":({survival:"Выживание",endless:"Бесконечность",campaign:"Кампания",boss:"Босс-раш",time:"На время"})[currentMode],
-  challengeName:currentChallenge?currentChallenge.name:"",
-  difficulty,
-  at:Date.now()
- });
- data.records.sort((a,b)=>b.score-a.score);
- data.records=data.records.slice(0,10);
+ if(data.nicknameConfirmed){
+  data.records=data.records||[];
+  const record={nickname:data.nickname,score,mode:currentMode,modeName:gameModeNames[currentMode]||"Испытание",challengeName:currentChallenge?currentChallenge.name:"",difficulty,waveCount:currentMode==="boss"?bossesDefeated:Math.max(0,wave-1),at:Date.now()};
+  data.records.push(record);
+  submitOnlineScore(record);
+  data.records.sort((a,b)=>b.score-a.score);
+  const recordsPerMode=new Map();
+  data.records=data.records.filter(savedRecord=>{
+   const modeKey=getRecordMode(savedRecord);
+   const modeCount=recordsPerMode.get(modeKey)||0;
+   recordsPerMode.set(modeKey,modeCount+1);
+   return modeCount<10;
+  });
+ }else notify("Счёт не записан. Задай ник во вкладке «Статистика».");
  $("missionHud").classList.add("hidden");
  bankRun();
  if(win&&currentMode==="campaign"){data.missions++;unlock("campaign","Герой кампании")}
@@ -1182,7 +1545,20 @@ function finish(win){
  $("endScreen").classList.remove("hidden");
 }
 function update(){
- if(state!=="playing"||intermissionOpen)return;frame++;
+  const tick=Date.now();
+  const elapsed=Math.max(0,Math.min(1000,tick-statsTickAt));
+  statsTickAt=tick;
+  if(document.visibilityState==="visible"){
+   data.totalPlayMs+=elapsed;
+   if(state==="playing")data.totalBattleMs+=elapsed;
+   if(tick-statsSaveAt>15000){save();statsSaveAt=tick;}
+  }
+  if(state==="menu"){
+   frame++;
+   if(data.settings.graphics.stars&&!data.settings.graphics.reducedMotion){for(const star of stars){star.y+=star.speed*.16;if(star.y>H){star.y=0;star.x=rand(0,W);}}}
+   return;
+  }
+  if(state!=="playing"||intermissionOpen)return;frame++;
  if(frame%300===0)ensureDailyMissions();
  if(data.settings.graphics.stars&&!data.settings.graphics.reducedMotion){for(const s of stars){s.y+=s.speed;if(s.y>H){s.y=0;s.x=rand(0,W)}}}
  if(shakeFrames>0)shakeFrames--;
@@ -1190,7 +1566,13 @@ function update(){
  if(pointer.active){player.x+=(pointer.x-player.x)*.16;player.y+=(pointer.y-player.y)*.16}else{player.x+=mx*st.speed*runBonuses.speed;player.y+=my*st.speed*runBonuses.speed}if(eventType==="АНОМАЛИЯ"){player.x+=(W*.5-player.x)*.008;player.y+=(H*.45-player.y)*.008}
  player.x=clamp(player.x,18,W-18);player.y=clamp(player.y,30,H-30);player.vx=player.x-(player.lastX??player.x);player.vy=player.y-(player.lastY??player.y);player.lastX=player.x;player.lastY=player.y;if(player.invuln>0)player.invuln--;if(fireTimer>0)fireTimer--;if((input.fire||pointer.fire||data.settings.gameplay.autoFire)&&fireTimer<=0)shoot();
  if(currentMode==="time"){remaining-=1/60;if(remaining<=0){finish(true);return}}
- if(currentMode==="campaign")wave=campaignStage+1;else wave=Math.floor(kills/12)+1;
+ if(currentMode==="campaign")wave=campaignStage+1;
+ else if(currentMode==="boss")wave=1;
+ else if(waveKills>=waveKillTarget&&enemies.length===0&&!boss){
+  wave++;
+  waveKills=0;
+  waveKillTarget=12+Math.min(12,(wave-1)*2);
+ }
  if(wave>lastMissionWave){
   const advancedWaves=wave-lastMissionWave;
   if(missionRun&&missionRun.kind==="waves")missionRun.progress+=advancedWaves;
@@ -1200,13 +1582,23 @@ function update(){
    routeWavesRemaining--;
    if(routeWavesRemaining===0){routeType="";notify("МАРШРУТ ЗАВЕРШЁН");}
   }
+  if(currentMode==="survival"&&wave>10){finish(true);return;}
+  if(currentMode==="challenge"&&currentChallenge&&currentChallenge.targetWaves&&wave>currentChallenge.targetWaves){finish(true);return;}
   openWaveIntermission(wave);
  }
- if(currentMode==="survival"&&wave>10){finish(true);return}
- if(currentMode==="challenge"&&currentChallenge&&currentChallenge.targetWaves&&kills>=currentChallenge.targetWaves*12){finish(true);return}
- spawnTimer--;if(spawnTimer<=0&&currentMode!=="boss"&&!boss){spawnEnemy();spawnTimer=Math.max(12,(80-wave*4-(currentMode==="endless"?Math.min(25,wave):0))*(difficulty==="easy"?1.2:difficulty==="hard"?.78:1)*(routeType==="quiet"?1.2:routeType==="danger"?.86:1))}
- if(currentMode==="campaign"&&kills>=(campaignStage+1)*12&&!boss){campaignStage++;if(campaignStage>=5){finish(true);return}spawnBoss();notify("БОСС ПРИБЛИЖАЕТСЯ!")}
- if((currentMode==="survival"||currentMode==="endless"||currentMode==="challenge")&&wave%5===0&&wave!==bossMilestone&&!boss){bossMilestone=wave;spawnBoss()}if(currentMode==="boss"&&!boss&&bossesDefeated>0&&bossesDefeated<5&&--bossRespawnTimer<=0){spawnBoss();notify("СЛЕДУЮЩИЙ БОСС ПРИБЛИЖАЕТСЯ!")}
+ if(!intermissionOpen){
+  spawnTimer--;
+  if(spawnTimer<=0&&waveKills<waveKillTarget&&currentMode!=="boss"&&!boss){spawnEnemy();spawnTimer=Math.max(12,(80-wave*4-(currentMode==="endless"?Math.min(25,wave):0))*(difficulty==="easy"?1.2:difficulty==="hard"?.78:1)*(routeType==="quiet"?1.2:routeType==="danger"?.86:1))}
+ }
+ if(currentMode==="campaign"&&waveKills>=waveKillTarget&&enemies.length===0&&!boss){
+  campaignStage++;
+  waveKills=0;
+  waveKillTarget=12+Math.min(12,campaignStage*2);
+  if(campaignStage>=5){finish(true);return}
+  spawnBoss();
+  notify("БОСС ПРИБЛИЖАЕТСЯ!");
+ }
+ if((currentMode==="survival"||currentMode==="endless"||currentMode==="challenge")&&wave%5===0&&wave!==bossMilestone&&!boss){bossMilestone=wave;spawnBoss()}if(currentMode==="boss"&&!boss&&bossesDefeated>0&&bossesDefeated<20&&--bossRespawnTimer<=0){spawnBoss();notify("СЛЕДУЮЩИЙ БОСС ПРИБЛИЖАЕТСЯ!")}
  if(eventDuration>0&&--eventDuration===0){eventType="";notify("КОСМИЧЕСКОЕ СОБЫТИЕ ЗАВЕРШЕНО")}eventTimer--;if(eventTimer<=0){eventTimer=rand(900,1250);eventDuration=600;eventType=["МЕТЕОРИТНЫЙ ДОЖДЬ","ПОЯС АСТЕРОИДОВ","ТУМАННОСТЬ","АНОМАЛИЯ"][Math.floor(Math.random()*4)];notify("КОСМИЧЕСКОЕ СОБЫТИЕ: "+eventType);if(eventType==="МЕТЕОРИТНЫЙ ДОЖДЬ"){for(let i=0;i<16;i++)objects.push({x:rand(0,W),y:-rand(20,H),r:rand(5,10),vy:rand(5,8),vx:rand(-1,1),hp:1,max:1,kind:"meteor"})}else if(eventType==="ПОЯС АСТЕРОИДОВ"){for(let i=0;i<11;i++)objects.push({x:W+rand(10,W*.6),y:H*.25+i*rand(-12,14),r:rand(12,22),vy:rand(-.25,.25),vx:-rand(1,2),hp:2,max:2,kind:"asteroid"})}}
  repairTimer--;
  if(repairTimer<=0){
@@ -1369,7 +1761,8 @@ function update(){
   if(bullet.dead)continue;
   for(const enemy of enemies){
    if(!bullet.dead&&!enemy.dead&&Math.hypot(bullet.x-enemy.x,bullet.y-enemy.y)<bullet.r+enemy.r){
-    bullet.dead=true;
+    if((bullet.pierce||0)>0&&!bullet.rocket)bullet.pierce--;
+    else bullet.dead=true;
     playSound("enemyHit");
     if(bullet.rocket)bullet.explode=true;
     else{
@@ -1410,13 +1803,108 @@ function update(){
   burst(bullet.x,bullet.y,"#ff9b49",32);
  }
  shots=shots.filter(bullet=>!bullet.dead&&bullet.y>-30);
- for(const b of enemyShots){b.x+=b.vx;b.y+=b.vy;if(Math.hypot(player.x-b.x,player.y-b.y)<player.r+5){b.dead=true;hitPlayer(10)}}enemyShots=enemyShots.filter(b=>!b.dead&&b.y<H+30);
+  if(!updateEnemyShots())return;
  for(const e of enemies)if(e.dead)awardKill(e);
  enemies=enemies.filter(e=>!e.dead&&e.y<H+50);
  if(currentMode==="challenge"&&isChallengeComplete()){finish(true);return;}
  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.life--}particles=particles.filter(p=>p.life>0);
  for(const text of damageTexts){text.y-=.55;text.age++}damageTexts=damageTexts.filter(text=>text.age<text.life);
  updateHUD()
+}
+function updateEnemyShots(){
+ const startingCount=enemyShots.length;
+ for(let index=0;index<startingCount;index++){
+  const bullet=enemyShots[index];
+  if(bullet.dead)continue;
+  if(bullet.kind==="beam"){
+   if(bullet.warning>0){bullet.warning--;continue;}
+   bullet.life--;
+   if(frame>=(bullet.nextHit||0)){
+    const inColumn=Math.abs(player.x-bullet.x)<bullet.width/2+player.r&&player.y>bullet.y-15&&player.y<H+20;
+    if(inColumn){hitPlayer(bullet.damage||16);bullet.nextHit=frame+42;if(state!=="playing")return false;}
+   }
+   if(bullet.life<=0)bullet.dead=true;
+   continue;
+  }
+  if(bullet.kind==="sweep"){
+   if(bullet.warning>0){bullet.warning--;continue;}
+   bullet.age++;
+   bullet.y+=bullet.vy;
+   bullet.x=bullet.originX+Math.sin(bullet.age*.035)*bullet.amplitude;
+   if(frame>=(bullet.nextHit||0)&&Math.abs(player.x-bullet.x)<bullet.width/2+player.r&&Math.abs(player.y-bullet.y)<18+player.r){
+    hitPlayer(bullet.damage||16);bullet.nextHit=frame+42;if(state!=="playing")return false;
+   }
+   if(bullet.age>=bullet.life||bullet.y>H+30)bullet.dead=true;
+   continue;
+  }
+  if(bullet.kind==="delayed"){
+   if(bullet.delay>0){bullet.delay--;continue;}
+   bullet.vx=Math.cos(bullet.savedAngle)*bullet.savedSpeed;
+   bullet.vy=Math.sin(bullet.savedAngle)*bullet.savedSpeed;
+   bullet.kind="normal";
+  }
+  if(bullet.kind==="mine"){
+   bullet.fuse--;
+   bullet.y+=bullet.vy;
+   if(bullet.fuse<=0){
+    const x=bullet.x,y=bullet.y;
+    for(let shard=0;shard<8;shard++)enemyShots.push({x,y,vx:Math.cos(shard*Math.PI/4)*2.8,vy:Math.sin(shard*Math.PI/4)*2.8,r:5,damage:12,color:bullet.color});
+    bullet.dead=true;
+   }
+  }else if(bullet.kind==="orbit"){
+   bullet.angle+=bullet.orbitSpeed;
+   bullet.x=bullet.originX+Math.cos(bullet.angle)*bullet.orbitRadius;
+   bullet.y=bullet.originY+Math.sin(bullet.angle)*bullet.orbitRadius;
+   bullet.orbitFrames--;
+   if(bullet.orbitFrames<=0){
+    const angle=Math.atan2(player.y-bullet.y,player.x-bullet.x);
+    bullet.vx=Math.cos(angle)*bullet.speed;bullet.vy=Math.sin(angle)*bullet.speed;bullet.kind="normal";
+   }
+  }else if(bullet.kind==="expanding"){
+   bullet.age++;
+   bullet.radius+=bullet.radialSpeed;
+   bullet.x=bullet.originX+Math.cos(bullet.angle)*bullet.radius;
+   bullet.y=bullet.originY+Math.sin(bullet.angle)*bullet.radius;
+   bullet.angle+=.055;
+   if(bullet.age>bullet.life||bullet.radius>Math.max(W,H)*1.2)bullet.dead=true;
+  }else if(bullet.kind==="sine"){
+   bullet.age++;
+   bullet.y+=bullet.vy;
+   bullet.x=bullet.baseX+Math.sin(bullet.age*.065+bullet.phase)*bullet.amplitude;
+  }else if(bullet.kind==="bounce"){
+   bullet.x+=bullet.vx;bullet.y+=bullet.vy;
+   if(bullet.x<bullet.r||bullet.x>W-bullet.r)bullet.vx*=-1;
+  }else if(bullet.kind==="accelerate"){
+   bullet.x+=bullet.vx;bullet.y+=bullet.vy;
+   const currentSpeed=Math.hypot(bullet.vx,bullet.vy)||1;
+   const speed=Math.min(bullet.speedCap,currentSpeed+bullet.acceleration);
+   bullet.vx=bullet.vx/currentSpeed*speed;bullet.vy=bullet.vy/currentSpeed*speed;
+  }else if(bullet.kind==="seeker"){
+   const dx=player.x-bullet.x,dy=player.y-bullet.y,distance=Math.hypot(dx,dy)||1;
+   const targetVx=dx/distance*bullet.speed,targetVy=dy/distance*bullet.speed;
+   bullet.vx+=(targetVx-bullet.vx)*bullet.turnRate;
+   bullet.vy+=(targetVy-bullet.vy)*bullet.turnRate;
+   const length=Math.hypot(bullet.vx,bullet.vy)||1;
+   bullet.vx=bullet.vx/length*bullet.speed;bullet.vy=bullet.vy/length*bullet.speed;
+   bullet.x+=bullet.vx;bullet.y+=bullet.vy;
+  }else if(bullet.kind==="split"){
+   bullet.x+=bullet.vx;bullet.y+=bullet.vy;bullet.fuse--;
+   if(bullet.fuse<=0){
+    const angle=Math.atan2(bullet.vy,bullet.vx);
+    for(let shard=-2;shard<=2;shard++)enemyShots.push({x:bullet.x,y:bullet.y,vx:Math.cos(angle+shard*.23)*bullet.speed,vy:Math.sin(angle+shard*.23)*bullet.speed,r:5,damage:10,color:bullet.color});
+    bullet.dead=true;
+   }
+  }else{
+   bullet.x+=bullet.vx;bullet.y+=bullet.vy;
+  }
+  if(!bullet.dead&&Math.hypot(player.x-bullet.x,player.y-bullet.y)<player.r+(bullet.r||5)){
+   bullet.dead=true;
+   hitPlayer(bullet.damage||10);
+   if(state!=="playing")return false;
+  }
+ }
+ enemyShots=enemyShots.filter(bullet=>!bullet.dead&&bullet.x>-100&&bullet.x<W+100&&bullet.y>-100&&bullet.y<H+120);
+ return true;
 }
 function drawShip(x,y,color,size=1,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(size,size);ctx.shadowBlur=18;ctx.shadowColor=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(16,15);ctx.lineTo(0,8);ctx.lineTo(-16,15);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(0,-5,4,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ff9b49";ctx.beginPath();ctx.moveTo(-5,13);ctx.lineTo(0,25+Math.random()*7);ctx.lineTo(5,13);ctx.fill();ctx.restore()}
 // Отдельные корпуса кораблей игрока. Старый универсальный drawShip
@@ -1752,14 +2240,35 @@ function draw(){
   }
   ctx.save();
   ctx.translate(boss.x,boss.y);
+  ctx.rotate(Math.sin(boss.motion||0)*.045);
   ctx.shadowBlur=data.settings.graphics.glow?25:0;
-  ctx.shadowColor="#c04aff";
-  ctx.fillStyle="#7735a5";
-  ctx.beginPath();
-  for(let i=0;i<12;i++){let a=i*Math.PI/6,r=i%2?boss.r*.75:boss.r;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
-  ctx.closePath();ctx.fill();
+  ctx.shadowColor=boss.color||"#c04aff";
+  ctx.fillStyle=boss.color||"#7735a5";
+  ctx.strokeStyle="#f3d9ff";
+  ctx.lineWidth=2;
+  if(boss.shape===0){
+   ctx.beginPath();
+   for(let i=0;i<12;i++){const angle=i*Math.PI/6;const radius=i%2?boss.r*.7:boss.r;ctx.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);}
+   ctx.closePath();ctx.fill();ctx.stroke();
+  }else if(boss.shape===1){
+   ctx.beginPath();ctx.ellipse(0,0,boss.r*1.25,boss.r*.72,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  }else if(boss.shape===2){
+   ctx.beginPath();ctx.arc(0,0,boss.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.arc(0,0,boss.r*.72,0,Math.PI*2);ctx.stroke();
+  }else if(boss.shape===3){
+   ctx.beginPath();for(let i=0;i<8;i++){const angle=i*Math.PI/4;const radius=i%2?boss.r*.82:boss.r*1.18;ctx.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);}
+   ctx.closePath();ctx.fill();ctx.stroke();
+  }else if(boss.shape===4){
+   ctx.beginPath();ctx.moveTo(0,-boss.r);ctx.lineTo(boss.r*.75,-boss.r*.3);ctx.lineTo(boss.r,boss.r*.55);ctx.lineTo(0,boss.r*.8);ctx.lineTo(-boss.r,boss.r*.55);ctx.lineTo(-boss.r*.75,-boss.r*.3);
+   ctx.closePath();ctx.fill();ctx.stroke();
+  }else{
+   ctx.beginPath();ctx.moveTo(-boss.r,-boss.r*.45);ctx.lineTo(-boss.r*.2,-boss.r*.7);ctx.lineTo(0,-boss.r*1.12);ctx.lineTo(boss.r*.2,-boss.r*.7);ctx.lineTo(boss.r,-boss.r*.45);ctx.lineTo(boss.r*.65,boss.r*.62);ctx.lineTo(0,boss.r);ctx.lineTo(-boss.r*.65,boss.r*.62);
+   ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  ctx.fillStyle="#fff1ff";
+  ctx.beginPath();ctx.ellipse(0,0,boss.r*.36,boss.r*.22,0,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="#ff6caa";
-  ctx.fillRect(-boss.r*.45,-7,boss.r*.9,14);
+  ctx.fillRect(-boss.r*.45,-4,boss.r*.9,8);
   ctx.restore();
  }
  if(player&&state!=="menu"&&state!=="ended"&&(!data.settings.graphics.hitFlash||player.invuln===0||frame%8<4))drawPlayerShip(player.x,player.y);
@@ -1800,28 +2309,33 @@ $("panelContent").addEventListener("change",event=>{
 syncStarCount();
 addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();if(k==="a"||k==="arrowleft")input.left=true;if(k==="d"||k==="arrowright")input.right=true;if(k==="w"||k==="arrowup")input.up=true;if(k==="s"||k==="arrowdown")input.down=true;if(k===" ")input.fire=true;if(k==="e")activateAbility();if(k==="escape"){if(state==="playing")pauseGame();else if(state==="paused")resumeGame()}});
 addEventListener("keyup",e=>{const k=e.key.toLowerCase();if(k==="a"||k==="arrowleft")input.left=false;if(k==="d"||k==="arrowright")input.right=false;if(k==="w"||k==="arrowup")input.up=false;if(k==="s"||k==="arrowdown")input.down=false;if(k===" ")input.fire=false});
-canvas.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.pointerType==="pen"){pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true}});
-canvas.addEventListener("pointerdown",e=>{
- if(state!=="playing")return;
- e.preventDefault();
- canvas.setPointerCapture?.(e.pointerId);
- if(e.pointerType==="touch"&&player){
-  pointer.offsetX=player.x-e.clientX;
-  pointer.offsetY=player.y-e.clientY;
-  pointer.x=player.x;
-  pointer.y=player.y;
- }else{
-  pointer.x=e.clientX;
-  pointer.y=e.clientY;
- }
+canvas.addEventListener("pointermove",event=>{
+ if(event.pointerType!=="mouse"&&event.pointerType!=="pen")return;
+ const rect=canvas.getBoundingClientRect();
+ pointer.x=clamp(event.clientX-rect.left,18,W-18);
+ pointer.y=clamp(event.clientY-rect.top,30,H-30);
  pointer.active=true;
- pointer.fire=e.pointerType!=="touch";
 });
-canvas.addEventListener("pointermove",e=>{if(e.pointerType==="touch"&&pointer.active){pointer.x=clamp(e.clientX+(pointer.offsetX||0),18,W-18);pointer.y=clamp(e.clientY+(pointer.offsetY||0),30,H-30)}});
-canvas.addEventListener("pointerup",e=>{if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId);pointer.fire=false;if(e.pointerType==="touch")pointer.active=false});canvas.addEventListener("pointercancel",()=>{pointer.fire=false;pointer.active=false});canvas.addEventListener("pointerleave",()=>{if(!pointer.fire)pointer.active=false});
-function holdButton(id,key){const b=$(id);b.addEventListener("pointerdown",e=>{e.preventDefault();input[key]=true;b.classList.add("active")});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{input[key]=false;b.classList.remove("active")}))}
-holdButton("leftBtn","left");holdButton("rightBtn","right");holdButton("fireBtn","fire");$("mobileAbilityBtn").addEventListener("pointerdown",e=>{e.preventDefault();activateAbility();$("mobileAbilityBtn").classList.add("active")});["pointerup","pointerleave","pointercancel"].forEach(ev=>$("mobileAbilityBtn").addEventListener(ev,()=>$("mobileAbilityBtn").classList.remove("active")));$("audioToggle").onclick=()=>setAudio(!audio.enabled);$("audioVolume").addEventListener("input",e=>setAudioVolume(Number(e.target.value)/100));document.querySelectorAll("[data-difficulty]").forEach(b=>b.addEventListener("click",()=>setDifficulty(b.dataset.difficulty)));
+canvas.addEventListener("pointerdown",event=>{
+ if(state!=="playing"||(event.pointerType!=="mouse"&&event.pointerType!=="pen"))return;
+ event.preventDefault();
+ canvas.setPointerCapture?.(event.pointerId);
+ const rect=canvas.getBoundingClientRect();
+ pointer.x=clamp(event.clientX-rect.left,18,W-18);
+ pointer.y=clamp(event.clientY-rect.top,30,H-30);
+ pointer.active=true;
+ pointer.fire=event.button===0;
+});
+canvas.addEventListener("pointerup",event=>{
+ if(canvas.hasPointerCapture?.(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+ pointer.fire=false;
+});
+canvas.addEventListener("pointercancel",()=>{pointer.fire=false;});
+canvas.addEventListener("pointerleave",()=>{pointer.fire=false;pointer.active=false;});
+$("audioToggle").onclick=()=>setAudio(!audio.enabled);$("audioVolume").addEventListener("input",e=>setAudioVolume(Number(e.target.value)/100));document.querySelectorAll("[data-difficulty]").forEach(b=>b.addEventListener("click",()=>setDifficulty(b.dataset.difficulty)));
 document.addEventListener("pointerdown",()=>{if(state==="playing")startMusic("game");else startMusic("menu")},{once:true});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save();});
+ addEventListener("beforeunload",save);
 updateMenu();backMenu();applySettings();loop();
 </script>
 </body>
